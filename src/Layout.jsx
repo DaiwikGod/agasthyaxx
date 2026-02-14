@@ -9,7 +9,10 @@ import {
   TrendingUp, 
   Menu, 
   X,
-  Sparkles
+  Sparkles,
+  Users,
+  Brain,
+  Settings
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -18,6 +21,11 @@ const navItems = [
   { name: 'Analyze', icon: Camera, page: 'Analyze' },
   { name: 'Database', icon: BookOpen, page: 'Database' },
   { name: 'Progress', icon: TrendingUp, page: 'Progress' },
+];
+
+const secondaryNavItems = [
+  { name: 'Profiles', page: 'Profiles' },
+  { name: 'Transparency', page: 'Transparency' },
 ];
 
 export default function Layout({ children, currentPageName }) {
@@ -64,12 +72,19 @@ export default function Layout({ children, currentPageName }) {
               })}
             </div>
 
-            <Link to={createPageUrl('Analyze')}>
-              <Button className="bg-teal-600 hover:bg-teal-700 rounded-full shadow-lg shadow-teal-200">
-                <Camera className="w-4 h-4 mr-2" />
-                Start Scan
-              </Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link to={createPageUrl('Profiles')}>
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <Users className="w-4 h-4" />
+                </Button>
+              </Link>
+              <Link to={createPageUrl('Analyze')}>
+                <Button className="bg-teal-600 hover:bg-teal-700 rounded-full shadow-lg shadow-teal-200">
+                  <Camera className="w-4 h-4 mr-2" />
+                  Start Scan
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </nav>
@@ -120,6 +135,34 @@ export default function Layout({ children, currentPageName }) {
                     </Link>
                   );
                 })}
+                <div className="border-t border-slate-100 pt-2 mt-2">
+                  <Link 
+                    to={createPageUrl('Profiles')}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <div className={`flex items-center gap-3 p-3 rounded-xl transition-colors ${
+                      currentPageName === 'Profiles' 
+                        ? 'bg-teal-50 text-teal-700' 
+                        : 'text-slate-600 hover:bg-slate-50'
+                    }`}>
+                      <Users className="w-5 h-5" />
+                      <span className="font-medium">Family Profiles</span>
+                    </div>
+                  </Link>
+                  <Link 
+                    to={createPageUrl('Transparency')}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    <div className={`flex items-center gap-3 p-3 rounded-xl transition-colors ${
+                      currentPageName === 'Transparency' 
+                        ? 'bg-teal-50 text-teal-700' 
+                        : 'text-slate-600 hover:bg-slate-50'
+                    }`}>
+                      <Brain className="w-5 h-5" />
+                      <span className="font-medium">How AI Works</span>
+                    </div>
+                  </Link>
+                </div>
               </div>
             </motion.div>
           )}

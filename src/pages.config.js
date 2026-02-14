@@ -53,6 +53,8 @@ import Home from './pages/Home';
 import Progress from './pages/Progress';
 import Transparency from './pages/Transparency';
 import Profiles from './pages/Profiles';
+import Settings from './pages/Settings';
+import Education from './pages/Education';
 import __Layout from './Layout.jsx';
 
 
@@ -63,6 +65,8 @@ export const PAGES = {
     "Progress": Progress,
     "Transparency": Transparency,
     "Profiles": Profiles,
+    "Settings": Settings,
+    "Education": Education,
 }
 
 export const pagesConfig = {
