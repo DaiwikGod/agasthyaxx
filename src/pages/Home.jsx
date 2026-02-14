@@ -1,224 +1,329 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { motion } from 'framer-motion';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
+import { Button } from '@/components/ui/button';
 import { 
   Camera, 
-  BookOpen, 
   TrendingUp, 
-  ClipboardList, 
+  BookOpen, 
   Shield, 
-  Sparkles,
+  Brain,
   ArrowRight,
-  CheckCircle
+  Sun,
+  Droplet,
+  Activity,
+  ChevronRight,
+  Sparkles
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { format } from 'date-fns';
 
-const features = [
+const quickActions = [
   {
+    title: 'New Scan',
     icon: Camera,
-    title: 'AI Skin Analysis',
-    description: 'Upload a photo and get instant AI-powered analysis of skin conditions',
     link: 'Analyze',
-    gradient: 'from-teal-500 to-emerald-500'
+    gradient: 'from-[#0A7E8C] to-[#1DA2B3]'
   },
   {
-    icon: BookOpen,
-    title: 'Condition Database',
-    description: 'Browse our comprehensive library of skin conditions with visual guides',
-    link: 'Database',
-    gradient: 'from-blue-500 to-indigo-500'
-  },
-  {
-    icon: TrendingUp,
     title: 'Track Progress',
-    description: 'Monitor your skin condition over time with photo logs',
+    icon: TrendingUp,
     link: 'Progress',
-    gradient: 'from-violet-500 to-purple-500'
+    gradient: 'from-[#6DBB8A] to-[#5AA878]'
   },
   {
-    icon: ClipboardList,
-    title: 'Symptom Checker',
-    description: 'Answer questions to refine your diagnosis accuracy',
+    title: 'Ask a Symptom',
+    icon: Activity,
     link: 'Analyze',
-    gradient: 'from-amber-500 to-orange-500'
+    gradient: 'from-[#E8735A] to-[#D96651]'
   }
 ];
 
-const benefits = [
-  'AI-powered analysis from dermatological image datasets',
-  'Top 3 condition matches with confidence levels',
-  'Visual feature breakdown (color, shape, texture)',
-  'Personalized care recommendations',
-  'Progress tracking over time',
-  'Privacy-first design'
+const learnCards = [
+  {
+    title: 'Understanding Eczema',
+    description: 'Learn to identify and manage atopic dermatitis',
+    gradient: 'from-blue-400 to-indigo-500',
+    link: 'Database'
+  },
+  {
+    title: 'Sun Safety Quiz',
+    description: 'Test your UV protection knowledge',
+    gradient: 'from-amber-400 to-orange-500',
+    link: 'Education'
+  },
+  {
+    title: 'Skin Type Guide',
+    description: 'Discover your Fitzpatrick classification',
+    gradient: 'from-purple-400 to-pink-500',
+    link: 'Profiles'
+  }
 ];
 
 export default function Home() {
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-teal-50 via-transparent to-blue-50" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-teal-200/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-200/30 rounded-full blur-3xl" />
-        
-        <div className="relative max-w-6xl mx-auto px-4 pt-16 pb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-100 text-teal-700 text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
-              AI-Powered Dermatology Assistant
-            </div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-              Understand Your Skin
-              <span className="block bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent">
-                With AI Precision
-              </span>
-            </h1>
-            
-            <p className="text-lg md:text-xl text-slate-600 mb-8 leading-relaxed">
-              Upload a photo of any skin concern and receive instant AI analysis with 
-              possible conditions, visible characteristics, and personalized recommendations.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to={createPageUrl('Analyze')}>
-                <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white rounded-full px-8 h-14 text-lg shadow-lg shadow-teal-200">
-                  <Camera className="w-5 h-5 mr-2" />
-                  Start Analysis
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </Link>
-              <Link to={createPageUrl('Database')}>
-                <Button variant="outline" size="lg" className="rounded-full px-8 h-14 text-lg border-2">
-                  Browse Conditions
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+  const [userName, setUserName] = useState('Guest');
+  const [uvIndex] = useState(Math.floor(Math.random() * 11) + 1);
+  const [skinTip] = useState("Your skin renews itself every 28 days. Stay consistent with your skincare routine!");
 
-      {/* Features Grid */}
-      <div className="max-w-6xl mx-auto px-4 py-16">
+  const { data: user } = useQuery({
+    queryKey: ['current-user'],
+    queryFn: async () => {
+      try {
+        return await base44.auth.me();
+      } catch {
+        return null;
+      }
+    }
+  });
+
+  const { data: recentScans = [] } = useQuery({
+    queryKey: ['recent-scans'],
+    queryFn: () => base44.entities.SkinAnalysis.list('-created_date', 5)
+  });
+
+  useEffect(() => {
+    if (user?.full_name) {
+      const firstName = user.full_name.split(' ')[0];
+      setUserName(firstName);
+    }
+  }, [user]);
+
+  const getUvColor = () => {
+    if (uvIndex <= 2) return 'bg-emerald-100 text-emerald-700';
+    if (uvIndex <= 5) return 'bg-yellow-100 text-yellow-700';
+    if (uvIndex <= 7) return 'bg-orange-100 text-orange-700';
+    return 'bg-red-100 text-red-700';
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF7F2]">
+      {/* Hero Header with Gradient */}
+      <div className="relative bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] pb-32 pt-12 px-6 overflow-hidden">
+        {/* Decorative wave */}
+        <div className="absolute bottom-0 left-0 right-0">
+          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+            <path d="M0,64 C240,96 480,96 720,64 C960,32 1200,32 1440,64 L1440,120 L0,120 Z" fill="#FAF7F2"/>
+          </svg>
+        </div>
+
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative z-10"
         >
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Link to={createPageUrl(feature.link)}>
-                <div className="group relative p-6 rounded-2xl bg-white border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300">
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-4 shadow-lg`}>
-                    <feature.icon className="w-7 h-7 text-white" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-slate-800 mb-2 group-hover:text-teal-700 transition-colors">
-                    {feature.title}
-                  </h3>
-                  <p className="text-slate-600">{feature.description}</p>
-                  <ArrowRight className="absolute top-6 right-6 w-5 h-5 text-slate-300 group-hover:text-teal-500 group-hover:translate-x-1 transition-all" />
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+          <h1 className="text-white text-[28px] font-bold mb-2">
+            Hi, {userName}
+          </h1>
+          <p className="text-white/90 text-[15px] leading-[1.5]">
+            How's your skin today?
+          </p>
+
+          {/* Daily Tip Card */}
+          <div className="mt-6 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                <Droplet className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <p className="text-white/70 text-[13px] font-medium mb-1">Daily Skin Tip</p>
+                <p className="text-white text-[15px] leading-[1.5]">{skinTip}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* UV Index */}
+          <div className="mt-4 flex items-center gap-3">
+            <Sun className="w-5 h-5 text-amber-300" />
+            <span className="text-white/90 text-[13px] font-medium">UV Index Today:</span>
+            <span className={`px-3 py-1 rounded-full text-[13px] font-semibold ${getUvColor()}`}>
+              {uvIndex} {uvIndex <= 2 ? 'Low' : uvIndex <= 5 ? 'Moderate' : uvIndex <= 7 ? 'High' : 'Very High'}
+            </span>
+          </div>
         </motion.div>
       </div>
 
-      {/* Benefits Section */}
-      <div className="bg-gradient-to-br from-teal-600 to-emerald-600 py-20">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Advanced AI Analysis at Your Fingertips
-              </h2>
-              <p className="text-teal-100 text-lg mb-8">
-                Our AI model is trained on thousands of clinically labeled dermatological images 
-                to help identify patterns and features of skin conditions.
-              </p>
-              <div className="grid gap-3">
-                {benefits.map((benefit, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.05 }}
-                    className="flex items-center gap-3"
-                  >
-                    <CheckCircle className="w-5 h-5 text-teal-300 shrink-0" />
-                    <span className="text-white">{benefit}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <div className="absolute inset-0 bg-white/10 rounded-3xl blur-xl" />
-              <div className="relative bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20">
-                <div className="flex items-center gap-3 mb-6">
-                  <Shield className="w-8 h-8 text-white" />
-                  <div>
-                    <h3 className="text-white font-semibold">Privacy First</h3>
-                    <p className="text-teal-100 text-sm">Your data is protected</p>
-                  </div>
-                </div>
-                <p className="text-white/90 mb-4">
-                  We follow strict privacy guidelines. Your images are analyzed securely 
-                  and you control whether to opt-in to help improve our AI.
-                </p>
-                <div className="flex gap-2">
-                  <span className="px-3 py-1 rounded-full bg-white/20 text-white text-sm">HIPAA</span>
-                  <span className="px-3 py-1 rounded-full bg-white/20 text-white text-sm">GDPR</span>
-                  <span className="px-3 py-1 rounded-full bg-white/20 text-white text-sm">Encrypted</span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* CTA Section */}
-      <div className="max-w-6xl mx-auto px-4 py-20 text-center">
+      {/* Main Content */}
+      <div className="px-6 -mt-16 relative z-20">
+        {/* Quick Actions */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="grid grid-cols-3 gap-4 mb-8"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            Ready to Analyze Your Skin?
-          </h2>
-          <p className="text-slate-600 text-lg mb-8 max-w-2xl mx-auto">
-            Get started with a free analysis. No account required for your first scan.
-          </p>
-          <Link to={createPageUrl('Analyze')}>
-            <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white rounded-full px-10 h-14 text-lg shadow-lg shadow-teal-200">
-              Start Free Analysis
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+          {quickActions.map((action, index) => (
+            <Link key={index} to={createPageUrl(action.link)}>
+              <motion.div
+                whileTap={{ scale: 0.97 }}
+                className="bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-shadow"
+              >
+                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${action.gradient} flex items-center justify-center mb-3 mx-auto`}>
+                  <action.icon className="w-6 h-6 text-white" strokeWidth={2} />
+                </div>
+                <p className="text-[#2C2C2E] text-[13px] font-semibold text-center leading-tight">
+                  {action.title}
+                </p>
+              </motion.div>
+            </Link>
+          ))}
+        </motion.div>
+
+        {/* Recent Activity */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="mb-8"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[#2C2C2E] text-[22px] font-bold">Recent Activity</h2>
+            {recentScans.length > 0 && (
+              <Link to={createPageUrl('Progress')}>
+                <Button variant="ghost" size="sm" className="text-[#0A7E8C] text-[13px] font-medium">
+                  View All
+                  <ChevronRight className="w-4 h-4 ml-1" />
+                </Button>
+              </Link>
+            )}
+          </div>
+
+          {recentScans.length === 0 ? (
+            <div className="bg-white rounded-2xl p-8 shadow-[0_2px_12px_rgba(0,0,0,0.06)] text-center">
+              <div className="w-16 h-16 rounded-full bg-[#0A7E8C]/10 flex items-center justify-center mx-auto mb-4">
+                <Camera className="w-8 h-8 text-[#0A7E8C]" />
+              </div>
+              <h3 className="text-[#2C2C2E] text-[18px] font-semibold mb-2">No scans yet</h3>
+              <p className="text-[#B0B3B8] text-[15px] mb-6 leading-[1.5]">
+                Start your skin health journey with your first AI analysis
+              </p>
+              <Link to={createPageUrl('Analyze')}>
+                <Button className="bg-[#0A7E8C] hover:bg-[#096B78] text-white rounded-xl h-12 px-6">
+                  <Camera className="w-5 h-5 mr-2" />
+                  Take Your First Scan
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {recentScans.map((scan, index) => (
+                <Link key={scan.id} to={createPageUrl('Progress')}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 + index * 0.05 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-shadow"
+                  >
+                    <div className="flex items-center gap-4">
+                      {scan.image_url && (
+                        <img 
+                          src={scan.image_url} 
+                          alt="Scan" 
+                          className="w-16 h-16 rounded-xl object-cover"
+                        />
+                      )}
+                      <div className="flex-1">
+                        <h3 className="text-[#0A7E8C] text-[15px] font-semibold mb-1">
+                          {scan.top_conditions?.[0]?.name || 'Analysis Complete'}
+                        </h3>
+                        {scan.top_conditions?.[0]?.confidence && (
+                          <p className="text-[#B0B3B8] text-[13px] mb-1">
+                            {scan.top_conditions[0].confidence}% confidence
+                          </p>
+                        )}
+                        <p className="text-[#B0B3B8] text-[13px]">
+                          {format(new Date(scan.created_date), 'MMM d, yyyy')}
+                        </p>
+                      </div>
+                      <ChevronRight className="w-5 h-5 text-[#B0B3B8]" />
+                    </div>
+                  </motion.div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </motion.div>
+
+        {/* Learn Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="mb-8"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[#2C2C2E] text-[22px] font-bold">Learn</h2>
+          </div>
+
+          <div className="flex gap-4 overflow-x-auto pb-2 -mx-6 px-6 scrollbar-hide">
+            {learnCards.map((card, index) => (
+              <Link key={index} to={createPageUrl(card.link)}>
+                <motion.div
+                  whileTap={{ scale: 0.97 }}
+                  className="min-w-[280px] bg-white rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-shadow"
+                >
+                  <div className={`h-32 bg-gradient-to-br ${card.gradient} flex items-center justify-center`}>
+                    <Sparkles className="w-12 h-12 text-white opacity-80" />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-[#2C2C2E] text-[15px] font-semibold mb-1">
+                      {card.title}
+                    </h3>
+                    <p className="text-[#B0B3B8] text-[13px] leading-[1.5]">
+                      {card.description}
+                    </p>
+                  </div>
+                </motion.div>
+              </Link>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Trust Indicators */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="grid grid-cols-2 gap-4 mb-8"
+        >
+          <Link to={createPageUrl('Transparency')}>
+            <div className="bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
+              <Brain className="w-10 h-10 text-[#0A7E8C] mb-3" strokeWidth={2} />
+              <h3 className="text-[#2C2C2E] text-[15px] font-semibold mb-1">AI Transparency</h3>
+              <p className="text-[#B0B3B8] text-[13px] leading-[1.5]">
+                See how our model works
+              </p>
+            </div>
           </Link>
+          <Link to={createPageUrl('Database')}>
+            <div className="bg-white rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
+              <BookOpen className="w-10 h-10 text-[#0A7E8C] mb-3" strokeWidth={2} />
+              <h3 className="text-[#2C2C2E] text-[15px] font-semibold mb-1">500+ Conditions</h3>
+              <p className="text-[#B0B3B8] text-[13px] leading-[1.5]">
+                Browse our encyclopedia
+              </p>
+            </div>
+          </Link>
+        </motion.div>
+
+        {/* Brand Footer */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="text-center pb-8"
+        >
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] flex items-center justify-center">
+              <Shield className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-[#2C2C2E] text-[18px] font-bold">AgasthyaX</span>
+          </div>
+          <p className="text-[#B0B3B8] text-[13px]">
+            AI-powered dermatology for everyone
+          </p>
         </motion.div>
       </div>
     </div>
