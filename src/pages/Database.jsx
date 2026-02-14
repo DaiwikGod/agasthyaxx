@@ -111,6 +111,198 @@ const conditions = [
     causes: ['Autoimmune dysfunction', 'Genetic factors', 'UV light exposure', 'Hormonal influences'],
     prevention: ['Sun protection', 'Avoid UV exposure', 'Stress management', 'Regular monitoring'],
     treatment: ['Antimalarial drugs', 'Topical steroids', 'Immunosuppressants', 'Lifestyle modifications']
+  },
+  {
+    id: 9,
+    name: 'Shingles (Herpes Zoster)',
+    category: 'infectious',
+    severity: 'moderate',
+    image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=300&h=200&fit=crop',
+    description: 'Viral infection causing a painful, blistering rash, caused by reactivation of the chickenpox virus.',
+    symptoms: ['Painful burning sensation', 'Fluid-filled blisters', 'Rash in band pattern', 'Fever and fatigue'],
+    causes: ['Varicella-zoster virus reactivation', 'Weakened immune system', 'Aging', 'Stress'],
+    prevention: ['Shingles vaccine', 'Maintain healthy immune system', 'Manage stress', 'Avoid contact with infected persons'],
+    treatment: ['Antiviral medications', 'Pain relievers', 'Cool compresses', 'Calamine lotion']
+  },
+  {
+    id: 10,
+    name: 'Hives (Urticaria)',
+    category: 'allergic',
+    severity: 'varies',
+    image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=300&h=200&fit=crop',
+    description: 'Raised, itchy welts on the skin that can appear suddenly due to allergic reactions.',
+    symptoms: ['Raised red or skin-colored welts', 'Intense itching', 'Swelling', 'Welts that change shape'],
+    causes: ['Food allergies', 'Medications', 'Insect stings', 'Stress or infections'],
+    prevention: ['Identify and avoid triggers', 'Keep a food diary', 'Wear loose clothing', 'Manage stress'],
+    treatment: ['Antihistamines', 'Cold compresses', 'Corticosteroids for severe cases', 'Epinephrine for anaphylaxis']
+  },
+  {
+    id: 11,
+    name: 'Seborrheic Dermatitis',
+    category: 'inflammatory',
+    severity: 'mild',
+    image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=300&h=200&fit=crop',
+    description: 'Common skin condition causing scaly patches, red skin, and stubborn dandruff.',
+    symptoms: ['Flaky white or yellow scales', 'Red, greasy skin', 'Itching', 'Dandruff on scalp'],
+    causes: ['Malassezia yeast', 'Oily skin', 'Immune response', 'Cold, dry weather'],
+    prevention: ['Regular shampooing', 'Manage stress', 'Avoid harsh skin products', 'Use humidifier'],
+    treatment: ['Antifungal shampoos', 'Medicated creams', 'Corticosteroid lotions', 'Coal tar products']
+  },
+  {
+    id: 12,
+    name: 'Cellulitis',
+    category: 'infectious',
+    severity: 'severe',
+    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&h=200&fit=crop',
+    description: 'Bacterial skin infection that can spread rapidly and become life-threatening if untreated.',
+    symptoms: ['Red, swollen, tender skin', 'Warmth in affected area', 'Fever and chills', 'Swollen lymph nodes'],
+    causes: ['Staphylococcus bacteria', 'Streptococcus bacteria', 'Skin breaks or wounds', 'Weakened immune system'],
+    prevention: ['Clean wounds promptly', 'Keep skin moisturized', 'Treat athlete\'s foot', 'Protect skin from cuts'],
+    treatment: ['Oral antibiotics', 'IV antibiotics for severe cases', 'Elevation of affected limb', 'Pain management']
+  },
+  {
+    id: 13,
+    name: 'Melasma',
+    category: 'pigmentation',
+    severity: 'mild',
+    image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&h=200&fit=crop',
+    description: 'Dark, discolored patches on the skin, commonly on the face, often triggered by hormonal changes.',
+    symptoms: ['Brown or gray-brown patches', 'Symmetrical pattern on face', 'Patches on cheeks, forehead, nose', 'Darkening with sun exposure'],
+    causes: ['Hormonal changes', 'Sun exposure', 'Pregnancy', 'Birth control pills'],
+    prevention: ['Daily sunscreen use', 'Wear wide-brimmed hats', 'Avoid peak sun hours', 'Use gentle skincare'],
+    treatment: ['Topical hydroquinone', 'Chemical peels', 'Laser therapy', 'Tretinoin creams']
+  },
+  {
+    id: 14,
+    name: 'Keratosis Pilaris',
+    category: 'inflammatory',
+    severity: 'mild',
+    image: 'https://images.unsplash.com/photo-1612776572997-76cc42e058c3?w=300&h=200&fit=crop',
+    description: 'Common, harmless condition causing small, rough bumps on the skin, often called "chicken skin".',
+    symptoms: ['Small, rough bumps', 'Dry, rough skin', 'Bumps on arms, thighs, cheeks', 'Worse in winter'],
+    causes: ['Keratin buildup', 'Genetic factors', 'Dry skin', 'Eczema association'],
+    prevention: ['Regular moisturizing', 'Gentle exfoliation', 'Humidifier use', 'Avoid hot showers'],
+    treatment: ['Moisturizers with urea', 'Alpha hydroxy acids', 'Retinoid creams', 'Gentle exfoliation']
+  },
+  {
+    id: 15,
+    name: 'Impetigo',
+    category: 'infectious',
+    severity: 'mild',
+    image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=300&h=200&fit=crop',
+    description: 'Highly contagious bacterial skin infection common in children, causing red sores and blisters.',
+    symptoms: ['Red sores around nose and mouth', 'Honey-colored crusts', 'Itching', 'Fluid-filled blisters'],
+    causes: ['Staphylococcus aureus', 'Streptococcus pyogenes', 'Skin-to-skin contact', 'Shared items'],
+    prevention: ['Good hygiene practices', 'Keep wounds clean', 'Don\'t share personal items', 'Wash hands frequently'],
+    treatment: ['Topical antibiotics', 'Oral antibiotics', 'Keep sores clean', 'Avoid scratching']
+  },
+  {
+    id: 16,
+    name: 'Diabetic Dermopathy',
+    category: 'systemic',
+    severity: 'mild',
+    image: 'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=300&h=200&fit=crop',
+    description: 'Skin condition common in diabetics, causing light brown, scaly patches on the shins.',
+    symptoms: ['Light brown patches', 'Scaly texture', 'Round or oval shapes', 'Usually on shins'],
+    causes: ['Diabetes-related blood vessel changes', 'Poor circulation', 'Nerve damage', 'Minor trauma'],
+    prevention: ['Control blood sugar levels', 'Protect legs from injury', 'Keep skin moisturized', 'Regular diabetes management'],
+    treatment: ['Blood sugar control', 'Moisturizers', 'Usually resolves on its own', 'No specific treatment needed']
+  },
+  {
+    id: 17,
+    name: 'Neurofibromatosis',
+    category: 'systemic',
+    severity: 'varies',
+    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&h=200&fit=crop',
+    description: 'Genetic disorder causing tumors to form on nerve tissue, with various skin manifestations.',
+    symptoms: ['Café-au-lait spots', 'Soft bumps under skin', 'Freckling in armpits/groin', 'Bone deformities'],
+    causes: ['NF1 or NF2 gene mutations', 'Inherited or spontaneous mutation', 'Affects nerve cell growth', 'Genetic condition'],
+    prevention: ['Genetic counseling', 'Regular monitoring', 'Early detection', 'Family planning consultation'],
+    treatment: ['Surgical removal of tumors', 'Pain management', 'Regular monitoring', 'Multidisciplinary care']
+  },
+  {
+    id: 18,
+    name: 'Lichen Planus',
+    category: 'inflammatory',
+    severity: 'moderate',
+    image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&h=200&fit=crop',
+    description: 'Inflammatory condition affecting skin, hair, nails, and mucous membranes with purplish, itchy bumps.',
+    symptoms: ['Purplish, flat-topped bumps', 'Itching', 'White lines on bumps', 'Mouth sores'],
+    causes: ['Autoimmune response', 'Hepatitis C association', 'Certain medications', 'Unknown triggers'],
+    prevention: ['Avoid known triggers', 'Hepatitis C screening', 'Dental hygiene', 'Stress management'],
+    treatment: ['Corticosteroids', 'Retinoids', 'Light therapy', 'Antihistamines for itching']
+  },
+  {
+    id: 19,
+    name: 'Scabies',
+    category: 'infectious',
+    severity: 'mild',
+    image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?w=300&h=200&fit=crop',
+    description: 'Intensely itchy skin condition caused by tiny mites that burrow into the skin.',
+    symptoms: ['Intense itching, worse at night', 'Thin, irregular burrow tracks', 'Small bumps or blisters', 'Rash between fingers, wrists'],
+    causes: ['Sarcoptes scabiei mite', 'Close personal contact', 'Sharing bedding or clothing', 'Crowded conditions'],
+    prevention: ['Avoid contact with infected persons', 'Wash bedding in hot water', 'Don\'t share personal items', 'Treat all household members'],
+    treatment: ['Permethrin cream', 'Ivermectin', 'Antihistamines for itching', 'Treat close contacts']
+  },
+  {
+    id: 20,
+    name: 'Alopecia Areata',
+    category: 'autoimmune',
+    severity: 'varies',
+    image: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=300&h=200&fit=crop',
+    description: 'Autoimmune condition causing sudden hair loss in round patches on the scalp or body.',
+    symptoms: ['Round bald patches', 'Exclamation point hairs', 'Nail changes', 'Sudden onset'],
+    causes: ['Autoimmune attack on hair follicles', 'Genetic predisposition', 'Stress', 'Other autoimmune conditions'],
+    prevention: ['Stress management', 'Healthy lifestyle', 'No proven prevention', 'Early treatment'],
+    treatment: ['Corticosteroid injections', 'Topical immunotherapy', 'Minoxidil', 'JAK inhibitors']
+  },
+  {
+    id: 21,
+    name: 'Molluscum Contagiosum',
+    category: 'infectious',
+    severity: 'mild',
+    image: 'https://images.unsplash.com/photo-1612776572997-76cc42e058c3?w=300&h=200&fit=crop',
+    description: 'Viral skin infection causing round, painless bumps with a dimple in the center.',
+    symptoms: ['Small, dome-shaped bumps', 'Central dimple or pit', 'Flesh-colored or pink', 'May become itchy or inflamed'],
+    causes: ['Molluscum contagiosum virus', 'Direct skin contact', 'Shared objects', 'Swimming pools'],
+    prevention: ['Avoid touching bumps', 'Don\'t share personal items', 'Good hygiene', 'Cover bumps during activities'],
+    treatment: ['Often resolves on its own', 'Cryotherapy', 'Curettage', 'Topical treatments']
+  },
+  {
+    id: 22,
+    name: 'Scleroderma',
+    category: 'systemic',
+    severity: 'severe',
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=300&h=200&fit=crop',
+    description: 'Autoimmune condition causing hardening and tightening of the skin and connective tissues.',
+    symptoms: ['Hard, tight skin', 'Raynaud\'s phenomenon', 'Skin discoloration', 'Difficulty moving joints'],
+    causes: ['Overproduction of collagen', 'Autoimmune dysfunction', 'Genetic factors', 'Environmental triggers'],
+    prevention: ['No known prevention', 'Avoid cold exposure', 'Protect hands', 'Regular monitoring'],
+    treatment: ['Immunosuppressants', 'Physical therapy', 'Skin care', 'Treat organ involvement']
+  },
+  {
+    id: 23,
+    name: 'Tinea Versicolor',
+    category: 'infectious',
+    severity: 'mild',
+    image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&h=200&fit=crop',
+    description: 'Fungal infection causing discolored patches on the skin, commonly on the trunk.',
+    symptoms: ['Patches lighter or darker than surrounding skin', 'Mild itching', 'Scaly patches', 'More visible after sun exposure'],
+    causes: ['Malassezia yeast overgrowth', 'Hot, humid weather', 'Oily skin', 'Weakened immune system'],
+    prevention: ['Avoid excessive heat and humidity', 'Use antifungal products monthly', 'Wear loose clothing', 'Keep skin dry'],
+    treatment: ['Antifungal creams', 'Selenium sulfide shampoo', 'Oral antifungals', 'Maintenance treatment']
+  },
+  {
+    id: 24,
+    name: 'Dermatomyositis',
+    category: 'systemic',
+    severity: 'severe',
+    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&h=200&fit=crop',
+    description: 'Rare inflammatory disease causing muscle weakness and distinctive skin rash.',
+    symptoms: ['Violet or dusky red rash', 'Muscle weakness', 'Gottron\'s papules on knuckles', 'Heliotrope rash around eyes'],
+    causes: ['Autoimmune dysfunction', 'Possible viral triggers', 'Genetic predisposition', 'Associated with cancer in adults'],
+    prevention: ['No known prevention', 'Sun protection', 'Regular cancer screening', 'Early diagnosis'],
+    treatment: ['Corticosteroids', 'Immunosuppressants', 'Physical therapy', 'Sun protection']
   }
 ];
 
@@ -120,7 +312,8 @@ const categories = [
   { value: 'autoimmune', label: 'Autoimmune' },
   { value: 'allergic', label: 'Allergic' },
   { value: 'infectious', label: 'Infectious' },
-  { value: 'systemic', label: 'Systemic' }
+  { value: 'systemic', label: 'Systemic' },
+  { value: 'pigmentation', label: 'Pigmentation' }
 ];
 
 export default function Database() {
@@ -208,6 +401,7 @@ export default function Database() {
                         ${condition.category === 'allergic' ? 'bg-pink-100 text-pink-700' : ''}
                         ${condition.category === 'infectious' ? 'bg-red-100 text-red-700' : ''}
                         ${condition.category === 'systemic' ? 'bg-blue-100 text-blue-700' : ''}
+                        ${condition.category === 'pigmentation' ? 'bg-amber-100 text-amber-700' : ''}
                       `}
                     >
                       {condition.category}

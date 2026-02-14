@@ -47,17 +47,17 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
-import Home from './pages/Home';
 import Analyze from './pages/Analyze';
 import Database from './pages/Database';
+import Home from './pages/Home';
 import Progress from './pages/Progress';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "Home": Home,
     "Analyze": Analyze,
     "Database": Database,
+    "Home": Home,
     "Progress": Progress,
 }
 
