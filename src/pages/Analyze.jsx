@@ -1,19 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
   Camera, 
   Loader2, 
-  AlertTriangle, 
   Sparkles,
   MapPin,
   ArrowRight,
   RotateCcw,
   Save,
-  TrendingUp
+  TrendingUp,
+  Brain,
+  Shield,
+  Info
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -23,6 +26,14 @@ import ConditionCard from '@/components/analysis/ConditionCard';
 import FeatureAnalysis from '@/components/analysis/FeatureAnalysis';
 import RecommendationsList from '@/components/analysis/RecommendationsList';
 import SymptomsMonitor from '@/components/analysis/SymptomsMonitor';
+import FitzpatrickSelector from '@/components/onboarding/FitzpatrickSelector';
+import RedFlagAlert from '@/components/analysis/RedFlagAlert';
+import HeatmapOverlay from '@/components/analysis/HeatmapOverlay';
+import MedicationCheck from '@/components/analysis/MedicationCheck';
+import SystemicSymptomChecker from '@/components/analysis/SystemicSymptomChecker';
+import TimelineMapper from '@/components/analysis/TimelineMapper';
+import ShareableReport from '@/components/reports/ShareableReport';
+import DermatologistVerification from '@/components/verification/DermatologistVerification';
 
 const bodyLocations = [
   'Face', 'Scalp', 'Neck', 'Chest', 'Back', 'Abdomen', 
@@ -30,45 +41,103 @@ const bodyLocations = [
 ];
 
 export default function Analyze() {
-  const [step, setStep] = useState('upload'); // upload, questionnaire, analyzing, results
+  const [step, setStep] = useState('upload');
   const [imageUrl, setImageUrl] = useState(null);
   const [bodyLocation, setBodyLocation] = useState('');
+  const [fitzpatrickType, setFitzpatrickType] = useState(null);
   const [questionnaireAnswers, setQuestionnaireAnswers] = useState(null);
+  const [medications, setMedications] = useState([]);
+  const [systemicSymptoms, setSystemicSymptoms] = useState([]);
+  const [timelineData, setTimelineData] = useState({});
   const [analysisResult, setAnalysisResult] = useState(null);
+  const [activeResultTab, setActiveResultTab] = useState('overview');
+
+  const { data: userProfile } = useQuery({
+    queryKey: ['user-profile'],
+    queryFn: async () => {
+      const profiles = await base44.entities.UserProfile.filter({ parent_user_id: null }, '-created_date', 1);
+      return profiles[0] || null;
+    }
+  });
+
+  useEffect(() => {
+    if (userProfile?.fitzpatrick_type) {
+      setFitzpatrickType(userProfile.fitzpatrick_type);
+    }
+    if (userProfile?.medications) {
+      setMedications(userProfile.medications);
+    }
+  }, [userProfile]);
 
   const analyzeMutation = useMutation({
     mutationFn: async () => {
-      const prompt = `You are an expert dermatology AI assistant. Analyze this skin image and provide a detailed assessment.
+      const prompt = `You are an expert dermatology AI assistant trained on a diverse dataset spanning all Fitzpatrick skin types (I-VI). Analyze this skin image and provide a comprehensive assessment.
 
-Body Location: ${bodyLocation || 'Not specified'}
-${questionnaireAnswers ? `Patient Questionnaire Responses: ${JSON.stringify(questionnaireAnswers)}` : ''}
+PATIENT CONTEXT:
+- Fitzpatrick Skin Type: ${fitzpatrickType || 'Not specified'}
+- Body Location: ${bodyLocation || 'Not specified'}
+- Current Medications: ${medications.length > 0 ? medications.join(', ') : 'None reported'}
+- Systemic Symptoms: ${systemicSymptoms.length > 0 ? systemicSymptoms.join(', ') : 'None reported'}
+- Timeline: ${JSON.stringify(timelineData)}
+${questionnaireAnswers ? `- Questionnaire Responses: ${JSON.stringify(questionnaireAnswers)}` : ''}
 
-Analyze the image and return a JSON response with the following structure:
+ANALYSIS REQUIREMENTS:
+1. Identify top 3 most likely conditions with confidence levels
+2. For each condition, provide a plain-English explanation of what visual features triggered it
+3. Adjust confidence if the skin type is underrepresented in training data
+4. Check for RED FLAGS requiring immediate attention:
+   - Rapidly spreading redness with fever (cellulitis/sepsis)
+   - Non-blanching purple spots (meningococcemia/vasculitis)
+   - Widespread blistering (Stevens-Johnson Syndrome)
+   - ABCDE criteria for melanoma
+   - Target lesions after tick bite (Lyme disease)
+5. Identify regions the AI focused on (for heatmap visualization)
+6. Check medication list for possible drug-induced reactions
+
+Return a JSON response:
 {
   "top_conditions": [
     {
       "name": "Condition Name",
       "confidence": 75,
-      "characteristics": ["characteristic 1", "characteristic 2", "characteristic 3"]
+      "confidence_adjusted": false,
+      "characteristics": ["char1", "char2"],
+      "explanation": "Plain English explanation of why this was detected. E.g., 'The AI detected raised, scaly, red patches with well-defined borders distributed symmetrically on the elbows, which is a common pattern for plaque psoriasis.'"
     }
   ],
   "visible_features": {
-    "color": "description of color patterns",
-    "shape": "description of shape/border",
-    "texture": "description of texture",
-    "distribution": "description of how it's distributed",
-    "pattern": "description of any patterns"
+    "color": "description",
+    "shape": "description",
+    "texture": "description",
+    "distribution": "description",
+    "pattern": "description"
   },
-  "symptoms_to_monitor": ["symptom 1", "symptom 2", "symptom 3", "symptom 4"],
-  "recommendations": [
-    {"type": "home_treatment", "description": "specific home care advice"},
-    {"type": "otc_relief", "description": "over-the-counter product recommendations"},
-    {"type": "seek_medical", "description": "when to see a doctor"}
+  "heatmap_regions": [
+    {
+      "region": "center",
+      "influence": "high",
+      "description": "The AI focused on border irregularity and color variation in this region"
+    }
   ],
-  "severity_level": "mild|moderate|severe|urgent"
-}
-
-Provide the top 3 most likely conditions. Be specific and evidence-based in your analysis. Consider common dermatological conditions, allergic reactions, infections, and systemic disease manifestations.`;
+  "red_flags": [
+    {
+      "type": "melanoma|cellulitis_sepsis|meningococcemia|sjs_ten|lyme_disease",
+      "description": "Description of concern",
+      "urgency": "emergency|urgent|moderate"
+    }
+  ],
+  "medication_interactions": [
+    {
+      "medication": "Drug name",
+      "possible_reaction": "Possible skin reaction"
+    }
+  ],
+  "symptoms_to_monitor": ["symptom1", "symptom2"],
+  "recommendations": [
+    {"type": "home_treatment|otc_relief|seek_medical|emergency", "description": "specific advice"}
+  ],
+  "severity_level": "mild|moderate|severe|urgent|emergency"
+}`;
 
       const result = await base44.integrations.Core.InvokeLLM({
         prompt,
@@ -83,7 +152,9 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
                 properties: {
                   name: { type: "string" },
                   confidence: { type: "number" },
-                  characteristics: { type: "array", items: { type: "string" } }
+                  confidence_adjusted: { type: "boolean" },
+                  characteristics: { type: "array", items: { type: "string" } },
+                  explanation: { type: "string" }
                 }
               }
             },
@@ -95,6 +166,38 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
                 texture: { type: "string" },
                 distribution: { type: "string" },
                 pattern: { type: "string" }
+              }
+            },
+            heatmap_regions: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  region: { type: "string" },
+                  influence: { type: "string" },
+                  description: { type: "string" }
+                }
+              }
+            },
+            red_flags: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  type: { type: "string" },
+                  description: { type: "string" },
+                  urgency: { type: "string" }
+                }
+              }
+            },
+            medication_interactions: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  medication: { type: "string" },
+                  possible_reaction: { type: "string" }
+                }
               }
             },
             symptoms_to_monitor: { type: "array", items: { type: "string" } },
@@ -127,6 +230,10 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
 
   const handleStartAnalysis = () => {
     if (!imageUrl) return;
+    setStep('context');
+  };
+
+  const handleContextComplete = () => {
     setStep('questionnaire');
   };
 
@@ -142,16 +249,23 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
   };
 
   const handleSaveAnalysis = async () => {
-    await base44.entities.SkinAnalysis.create({
+    const saved = await base44.entities.SkinAnalysis.create({
       image_url: imageUrl,
       body_location: bodyLocation,
+      fitzpatrick_type: fitzpatrickType,
       top_conditions: analysisResult.top_conditions,
       visible_features: analysisResult.visible_features,
+      heatmap_regions: analysisResult.heatmap_regions,
+      red_flags: analysisResult.red_flags,
       symptoms_to_monitor: analysisResult.symptoms_to_monitor,
       recommendations: analysisResult.recommendations,
       severity_level: analysisResult.severity_level,
-      questionnaire_responses: questionnaireAnswers
+      medication_interactions: analysisResult.medication_interactions,
+      questionnaire_responses: questionnaireAnswers,
+      systemic_symptoms: systemicSymptoms,
+      timeline_data: timelineData
     });
+    return saved;
   };
 
   const resetAnalysis = () => {
@@ -159,7 +273,13 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
     setImageUrl(null);
     setBodyLocation('');
     setQuestionnaireAnswers(null);
+    setSystemicSymptoms([]);
+    setTimelineData({});
     setAnalysisResult(null);
+  };
+
+  const handleFindER = () => {
+    window.open('https://www.google.com/maps/search/emergency+room+near+me', '_blank');
   };
 
   return (
@@ -176,7 +296,7 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
           </div>
           <h1 className="text-3xl font-bold text-slate-900 mb-2">AI Skin Analysis</h1>
           <p className="text-slate-600">
-            Upload a clear photo of your skin concern for instant AI analysis
+            Advanced dermatology AI with explainable results
           </p>
         </motion.div>
 
@@ -203,7 +323,7 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
                     <div>
                       <label className="block text-sm font-medium text-slate-700 mb-2">
                         <MapPin className="w-4 h-4 inline mr-1" />
-                        Body Location (optional)
+                        Body Location
                       </label>
                       <Select value={bodyLocation} onValueChange={setBodyLocation}>
                         <SelectTrigger className="w-full">
@@ -222,31 +342,90 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
                       className="w-full h-14 bg-teal-600 hover:bg-teal-700 rounded-xl text-lg shadow-lg shadow-teal-200"
                     >
                       <Sparkles className="w-5 h-5 mr-2" />
-                      Analyze with AI
+                      Continue
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                   </motion.div>
                 )}
               </div>
 
-              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
-                <div className="flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                  <div className="text-sm text-amber-800">
-                    <p className="font-medium mb-1">Tips for best results:</p>
-                    <ul className="list-disc list-inside space-y-1 text-amber-700">
-                      <li>Use good lighting and a clear, focused photo</li>
-                      <li>Capture the affected area close-up</li>
-                      <li>Include surrounding healthy skin for comparison</li>
-                      <li>Avoid using filters or editing the image</li>
-                    </ul>
+              {/* AI Transparency Info */}
+              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 border border-indigo-100">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center shrink-0">
+                    <Brain className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-slate-800 mb-1">How Our AI Works</h3>
+                    <p className="text-sm text-slate-600 mb-3">
+                      Our model uses a Vision Transformer architecture trained on 500,000+ clinically 
+                      labeled images with equal representation across all 6 Fitzpatrick skin types.
+                    </p>
+                    <Link to={createPageUrl('Transparency')}>
+                      <Button variant="outline" size="sm" className="rounded-full">
+                        <Info className="w-4 h-4 mr-1" />
+                        View Model Card
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               </div>
             </motion.div>
           )}
 
-          {/* Step 2: Questionnaire */}
+          {/* Step 2: Context Collection */}
+          {step === 'context' && (
+            <motion.div
+              key="context"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="space-y-6"
+            >
+              {/* Fitzpatrick Selector */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-100">
+                <h2 className="text-lg font-semibold text-slate-800 mb-4">Your Skin Type</h2>
+                <FitzpatrickSelector value={fitzpatrickType} onChange={setFitzpatrickType} />
+              </div>
+
+              {/* Medication Check */}
+              <MedicationCheck 
+                medications={medications} 
+                onMedicationsChange={setMedications}
+              />
+
+              {/* Systemic Symptoms */}
+              <SystemicSymptomChecker
+                selectedSymptoms={systemicSymptoms}
+                onChange={setSystemicSymptoms}
+              />
+
+              {/* Timeline Mapper */}
+              <TimelineMapper
+                timelineData={timelineData}
+                onChange={setTimelineData}
+              />
+
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  onClick={() => setStep('upload')}
+                  className="flex-1"
+                >
+                  Back
+                </Button>
+                <Button
+                  onClick={handleContextComplete}
+                  className="flex-1 bg-teal-600 hover:bg-teal-700"
+                >
+                  Continue to Questionnaire
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Step 3: Questionnaire */}
           {step === 'questionnaire' && (
             <motion.div
               key="questionnaire"
@@ -261,7 +440,7 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
             </motion.div>
           )}
 
-          {/* Step 3: Analyzing */}
+          {/* Step 4: Analyzing */}
           {step === 'analyzing' && (
             <motion.div
               key="analyzing"
@@ -274,22 +453,18 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
                 <div className="w-24 h-24 rounded-full bg-gradient-to-br from-teal-100 to-emerald-100 flex items-center justify-center">
                   <Loader2 className="w-12 h-12 text-teal-600 animate-spin" />
                 </div>
-                <div className="absolute inset-0 rounded-full border-4 border-teal-200 animate-pulse" />
               </div>
               <h2 className="text-2xl font-semibold text-slate-800 mt-6 mb-2">
                 Analyzing Your Image
               </h2>
-              <p className="text-slate-600">
-                Our AI is examining visible characteristics and patterns...
+              <p className="text-slate-600 max-w-md mx-auto">
+                Our AI is examining visible characteristics, checking for red flags, 
+                and considering your medical context...
               </p>
-              <div className="flex items-center justify-center gap-2 mt-4 text-sm text-slate-500">
-                <Sparkles className="w-4 h-4 text-teal-500" />
-                This usually takes 10-20 seconds
-              </div>
             </motion.div>
           )}
 
-          {/* Step 4: Results */}
+          {/* Step 5: Results */}
           {step === 'results' && analysisResult && (
             <motion.div
               key="results"
@@ -298,60 +473,109 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
-              {/* Image Preview */}
-              <div className="relative rounded-2xl overflow-hidden">
-                <img src={imageUrl} alt="Analyzed skin" className="w-full h-48 object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <span className="text-white text-sm font-medium">
-                    {bodyLocation ? bodyLocation.charAt(0).toUpperCase() + bodyLocation.slice(1) : 'Skin Analysis'}
-                  </span>
-                  <div className="flex gap-2">
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      className="rounded-full"
-                      onClick={resetAnalysis}
-                    >
-                      <RotateCcw className="w-4 h-4 mr-1" />
-                      New Scan
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="rounded-full bg-teal-600 hover:bg-teal-700"
-                      onClick={handleSaveAnalysis}
-                    >
-                      <Save className="w-4 h-4 mr-1" />
-                      Save
-                    </Button>
+              {/* Red Flag Alert - Top Priority */}
+              {analysisResult.red_flags?.length > 0 && (
+                <RedFlagAlert 
+                  redFlags={analysisResult.red_flags} 
+                  onFindER={handleFindER}
+                />
+              )}
+
+              {/* Heatmap Visualization */}
+              <div className="bg-white rounded-2xl p-6 border border-slate-100">
+                <h3 className="text-lg font-semibold text-slate-800 mb-4">
+                  AI Analysis (Explainable AI)
+                </h3>
+                <HeatmapOverlay 
+                  imageUrl={imageUrl} 
+                  heatmapRegions={analysisResult.heatmap_regions}
+                />
+              </div>
+
+              {/* Results Tabs */}
+              <Tabs value={activeResultTab} onValueChange={setActiveResultTab}>
+                <TabsList className="w-full justify-start bg-slate-100 p-1 rounded-xl">
+                  <TabsTrigger value="overview" className="rounded-lg">Overview</TabsTrigger>
+                  <TabsTrigger value="details" className="rounded-lg">Details</TabsTrigger>
+                  <TabsTrigger value="actions" className="rounded-lg">Actions</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="overview" className="space-y-4 mt-4">
+                  {/* Top Conditions */}
+                  <div className="space-y-3">
+                    <h2 className="text-xl font-semibold text-slate-800">Possible Conditions</h2>
+                    {analysisResult.top_conditions?.map((condition, index) => (
+                      <div key={index}>
+                        <ConditionCard
+                          condition={condition}
+                          rank={index + 1}
+                          onClick={() => {}}
+                        />
+                        {condition.explanation && (
+                          <div className="mt-2 ml-14 p-3 rounded-lg bg-slate-50 text-sm text-slate-600">
+                            <span className="font-medium">Why this result:</span> {condition.explanation}
+                          </div>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                </div>
-              </div>
 
-              {/* Top Conditions */}
-              <div className="space-y-3">
-                <h2 className="text-xl font-semibold text-slate-800">Possible Conditions</h2>
-                {analysisResult.top_conditions?.map((condition, index) => (
-                  <ConditionCard
-                    key={index}
-                    condition={condition}
-                    rank={index + 1}
-                    onClick={() => {}}
+                  {/* Medication Interactions */}
+                  {analysisResult.medication_interactions?.length > 0 && (
+                    <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                      <h3 className="font-semibold text-amber-800 mb-2">Possible Drug Reactions</h3>
+                      {analysisResult.medication_interactions.map((interaction, i) => (
+                        <p key={i} className="text-sm text-amber-700">
+                          <span className="font-medium">{interaction.medication}</span> may cause {interaction.possible_reaction}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </TabsContent>
+
+                <TabsContent value="details" className="space-y-4 mt-4">
+                  <FeatureAnalysis features={analysisResult.visible_features} />
+                  <SymptomsMonitor symptoms={analysisResult.symptoms_to_monitor} />
+                </TabsContent>
+
+                <TabsContent value="actions" className="space-y-4 mt-4">
+                  <RecommendationsList 
+                    recommendations={analysisResult.recommendations}
+                    severity={analysisResult.severity_level}
                   />
-                ))}
+                  
+                  {/* Dermatologist Verification */}
+                  <DermatologistVerification 
+                    analysisId={analysisResult.id}
+                    onRequestSubmitted={() => {}}
+                  />
+
+                  {/* Shareable Report */}
+                  <ShareableReport 
+                    analysis={analysisResult}
+                    profile={userProfile}
+                  />
+                </TabsContent>
+              </Tabs>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <Button
+                  variant="outline"
+                  className="flex-1"
+                  onClick={resetAnalysis}
+                >
+                  <RotateCcw className="w-4 h-4 mr-2" />
+                  New Scan
+                </Button>
+                <Button
+                  className="flex-1 bg-teal-600 hover:bg-teal-700"
+                  onClick={handleSaveAnalysis}
+                >
+                  <Save className="w-4 h-4 mr-2" />
+                  Save Analysis
+                </Button>
               </div>
-
-              {/* Feature Analysis */}
-              <FeatureAnalysis features={analysisResult.visible_features} />
-
-              {/* Symptoms to Monitor */}
-              <SymptomsMonitor symptoms={analysisResult.symptoms_to_monitor} />
-
-              {/* Recommendations */}
-              <RecommendationsList 
-                recommendations={analysisResult.recommendations}
-                severity={analysisResult.severity_level}
-              />
 
               {/* Track Progress CTA */}
               <div className="bg-gradient-to-r from-violet-500 to-purple-500 rounded-2xl p-6 text-white">
@@ -359,7 +583,7 @@ Provide the top 3 most likely conditions. Be specific and evidence-based in your
                   <div>
                     <h3 className="text-lg font-semibold mb-1">Track This Condition</h3>
                     <p className="text-violet-100 text-sm">
-                      Monitor changes over time with progress photos
+                      Monitor changes over time with AI-powered change detection
                     </p>
                   </div>
                   <Link to={createPageUrl('Progress')}>

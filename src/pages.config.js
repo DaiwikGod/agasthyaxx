@@ -51,6 +51,8 @@ import Analyze from './pages/Analyze';
 import Database from './pages/Database';
 import Home from './pages/Home';
 import Progress from './pages/Progress';
+import Transparency from './pages/Transparency';
+import Profiles from './pages/Profiles';
 import __Layout from './Layout.jsx';
 
 
@@ -59,6 +61,8 @@ export const PAGES = {
     "Database": Database,
     "Home": Home,
     "Progress": Progress,
+    "Transparency": Transparency,
+    "Profiles": Profiles,
 }
 
 export const pagesConfig = {
