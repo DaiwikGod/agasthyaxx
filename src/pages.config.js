@@ -49,24 +49,26 @@
  */
 import Analyze from './pages/Analyze';
 import Database from './pages/Database';
-import Home from './pages/Home';
-import Progress from './pages/Progress';
-import Transparency from './pages/Transparency';
-import Profiles from './pages/Profiles';
-import Settings from './pages/Settings';
 import Education from './pages/Education';
+import Home from './pages/Home';
+import Profiles from './pages/Profiles';
+import Progress from './pages/Progress';
+import Settings from './pages/Settings';
+import Transparency from './pages/Transparency';
+import Presentation from './pages/Presentation';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "Analyze": Analyze,
     "Database": Database,
-    "Home": Home,
-    "Progress": Progress,
-    "Transparency": Transparency,
-    "Profiles": Profiles,
-    "Settings": Settings,
     "Education": Education,
+    "Home": Home,
+    "Profiles": Profiles,
+    "Progress": Progress,
+    "Settings": Settings,
+    "Transparency": Transparency,
+    "Presentation": Presentation,
 }
 
 export const pagesConfig = {
