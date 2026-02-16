@@ -308,13 +308,6 @@ const conditions = [
     const num = i + 25;
     const categories = ['inflammatory', 'autoimmune', 'allergic', 'infectious', 'systemic', 'pigmentation'];
     const severities = ['mild', 'moderate', 'severe', 'varies'];
-    const images = [
-      `https://via.placeholder.com/300x200/e3f2fd/1976d2?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`,
-      `https://via.placeholder.com/300x200/fce4ec/c2185b?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`,
-      `https://via.placeholder.com/300x200/f3e5f5/8e24aa?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`,
-      `https://via.placeholder.com/300x200/fff3e0/f57c00?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`,
-      `https://via.placeholder.com/300x200/e8f5e9/43a047?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`
-    ];
     
     const conditionNames = [
       'Actinic Keratosis', 'Basal Cell Carcinoma', 'Squamous Cell Carcinoma', 'Melanoma', 'Merkel Cell Carcinoma',
