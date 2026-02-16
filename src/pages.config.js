@@ -48,6 +48,7 @@
  * The mainPage value must match a key in the PAGES object exactly.
  */
 import Analyze from './pages/Analyze';
+import Chat from './pages/Chat';
 import Database from './pages/Database';
 import Education from './pages/Education';
 import Home from './pages/Home';
@@ -56,12 +57,14 @@ import Profiles from './pages/Profiles';
 import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Transparency from './pages/Transparency';
-import Chat from './pages/Chat';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "Analyze": Analyze,
+    "Chat": Chat,
     "Database": Database,
     "Education": Education,
     "Home": Home,
@@ -70,7 +73,8 @@ export const PAGES = {
     "Progress": Progress,
     "Settings": Settings,
     "Transparency": Transparency,
-    "Chat": Chat,
+    "Privacy": Privacy,
+    "Terms": Terms,
 }
 
 export const pagesConfig = {
