@@ -12,7 +12,6 @@ import {
   Shield, 
   Brain,
   ArrowRight,
-  Sun,
   Droplet,
   Activity,
   ChevronRight,
@@ -58,8 +57,23 @@ const learnCards = [
 
 export default function Home() {
   const [userName, setUserName] = useState('Guest');
-  const [uvIndex] = useState(Math.floor(Math.random() * 11) + 1);
-  const [skinTip] = useState("Your skin renews itself every 28 days. Stay consistent with your skincare routine!");
+  const importantTips = [
+    "Your skin renews itself every 28 days. Stay consistent with your skincare routine!",
+    "Apply sunscreen daily, even on cloudy days. UV rays can penetrate clouds and cause skin damage.",
+    "Stay hydrated! Drinking 8 glasses of water daily helps maintain skin elasticity and health.",
+    "Avoid touching your face frequently to reduce bacteria transfer and breakouts.",
+    "Get 7-9 hours of sleep nightly. Your skin repairs itself during deep sleep cycles.",
+    "Moisturize within 3 minutes after showering to lock in hydration.",
+    "Check your skin monthly for new or changing moles using the ABCDE rule.",
+    "Avoid hot showers as they strip natural oils. Use lukewarm water instead.",
+    "Eat foods rich in omega-3s, vitamins C and E for healthy skin from within.",
+    "Change pillowcases weekly to reduce acne-causing bacteria buildup."
+  ];
+  
+  const [skinTip] = useState(() => {
+    const randomIndex = Math.floor(Math.random() * importantTips.length);
+    return importantTips[randomIndex];
+  });
 
   const { data: user } = useQuery({
     queryKey: ['current-user'],
@@ -84,12 +98,7 @@ export default function Home() {
     }
   }, [user]);
 
-  const getUvColor = () => {
-    if (uvIndex <= 2) return 'bg-emerald-100 text-emerald-700';
-    if (uvIndex <= 5) return 'bg-yellow-100 text-yellow-700';
-    if (uvIndex <= 7) return 'bg-orange-100 text-orange-700';
-    return 'bg-red-100 text-red-700';
-  };
+
 
   return (
     <div className="min-h-screen bg-[#FAF7F2]">
@@ -121,20 +130,13 @@ export default function Home() {
                 <Droplet className="w-5 h-5 text-white" />
               </div>
               <div>
-                <p className="text-white/70 text-[13px] font-medium mb-1">Daily Skin Tip</p>
+                <p className="text-white/70 text-[13px] font-medium mb-1">Important Tips</p>
                 <p className="text-white text-[15px] leading-[1.5]">{skinTip}</p>
               </div>
             </div>
           </div>
 
-          {/* UV Index */}
-          <div className="mt-4 flex items-center gap-3">
-            <Sun className="w-5 h-5 text-amber-300" />
-            <span className="text-white/90 text-[13px] font-medium">UV Index Today:</span>
-            <span className={`px-3 py-1 rounded-full text-[13px] font-semibold ${getUvColor()}`}>
-              {uvIndex} {uvIndex <= 2 ? 'Low' : uvIndex <= 5 ? 'Moderate' : uvIndex <= 7 ? 'High' : 'Very High'}
-            </span>
-          </div>
+
         </motion.div>
       </div>
 
