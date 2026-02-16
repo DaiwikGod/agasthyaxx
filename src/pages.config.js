@@ -51,11 +51,11 @@ import Analyze from './pages/Analyze';
 import Database from './pages/Database';
 import Education from './pages/Education';
 import Home from './pages/Home';
+import Presentation from './pages/Presentation';
 import Profiles from './pages/Profiles';
 import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Transparency from './pages/Transparency';
-import Presentation from './pages/Presentation';
 import __Layout from './Layout.jsx';
 
 
@@ -64,11 +64,11 @@ export const PAGES = {
     "Database": Database,
     "Education": Education,
     "Home": Home,
+    "Presentation": Presentation,
     "Profiles": Profiles,
     "Progress": Progress,
     "Settings": Settings,
     "Transparency": Transparency,
-    "Presentation": Presentation,
 }
 
 export const pagesConfig = {
