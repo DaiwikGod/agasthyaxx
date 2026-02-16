@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,17 +11,52 @@ import {
   MessageCircle
 } from 'lucide-react';
 
+// Global theme management
+const getInitialTheme = () => {
+  const stored = localStorage.getItem('theme');
+  if (stored && stored !== 'system') return stored;
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+  return 'light';
+};
+
+const applyTheme = (theme) => {
+  if (theme === 'dark') {
+    document.documentElement.classList.add('dark');
+    document.body.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+    document.body.classList.remove('dark');
+  }
+};
+
 const navItems = [
   { name: 'Home', icon: Home, page: 'Home' },
   { name: 'Scan', icon: Camera, page: 'Analyze', isCenter: true },
   { name: 'History', icon: Clock, page: 'Progress' },
   { name: 'Encyclopedia', icon: BookOpen, page: 'Database' },
-  { name: 'Profile', icon: User, page: 'Profiles' },
+  { name: 'AI Chat', icon: MessageCircle, page: 'Chat' },
 ];
 
 export default function Layout({ children, currentPageName }) {
+  const [currentTheme, setCurrentTheme] = useState(getInitialTheme());
+
+  // Apply theme on mount and when it changes
+  useEffect(() => {
+    applyTheme(currentTheme);
+    
+    // Listen for theme changes from Settings
+    const handleThemeChange = () => {
+      const newTheme = getInitialTheme();
+      setCurrentTheme(newTheme);
+      applyTheme(newTheme);
+    };
+    
+    window.addEventListener('storage', handleThemeChange);
+    return () => window.removeEventListener('storage', handleThemeChange);
+  }, [currentTheme]);
+
   return (
-    <div className="min-h-screen bg-[#FAF7F2]">
+    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#1C1C1E] transition-colors duration-200">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
         
@@ -35,7 +70,7 @@ export default function Layout({ children, currentPageName }) {
       `}</style>
 
       {/* Bottom Tab Navigation - Mobile */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white shadow-[0_-2px_12px_rgba(0,0,0,0.06)]">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-[#2C2C2E] shadow-[0_-2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_-2px_12px_rgba(0,0,0,0.3)] transition-colors duration-200">
         <div className="flex items-end justify-around px-6 pt-2 pb-4 relative">
           {navItems.map((item, index) => {
             const isActive = currentPageName === item.page;
@@ -54,7 +89,7 @@ export default function Layout({ children, currentPageName }) {
                   >
                     <Icon className="w-7 h-7 text-white" strokeWidth={2} />
                   </motion.div>
-                  <span className="text-[11px] font-medium text-[#0A7E8C] mt-1">
+                  <span className="text-[11px] font-medium text-[#0A7E8C] dark:text-[#1DA2B3] mt-1">
                     {item.name}
                   </span>
                 </Link>
@@ -73,14 +108,14 @@ export default function Layout({ children, currentPageName }) {
                 >
                   <Icon 
                     className={`w-6 h-6 transition-colors ${
-                      isActive ? 'text-[#0A7E8C]' : 'text-[#B0B3B8]'
+                      isActive ? 'text-[#0A7E8C] dark:text-[#1DA2B3]' : 'text-[#B0B3B8] dark:text-gray-500'
                     }`}
                     strokeWidth={2}
-                    fill={isActive ? '#0A7E8C' : 'none'}
+                    fill={isActive ? (currentTheme === 'dark' ? '#1DA2B3' : '#0A7E8C') : 'none'}
                     fillOpacity={isActive ? 0.1 : 0}
                   />
                   <span className={`text-[11px] font-medium mt-1 transition-colors ${
-                    isActive ? 'text-[#0A7E8C]' : 'text-[#B0B3B8]'
+                    isActive ? 'text-[#0A7E8C] dark:text-[#1DA2B3]' : 'text-[#B0B3B8] dark:text-gray-500'
                   }`}>
                     {item.name}
                   </span>

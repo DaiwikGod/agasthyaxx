@@ -300,7 +300,7 @@ Return a JSON response:
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-[#1C1C1E] dark:to-[#2C2C2E] transition-colors duration-200">
       <div className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
         <motion.div
@@ -311,8 +311,8 @@ Return a JSON response:
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-500 shadow-lg shadow-teal-200 mb-4">
             <Camera className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">AI Skin Analysis</h1>
-          <p className="text-slate-600">
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">AI Skin Analysis</h1>
+          <p className="text-slate-600 dark:text-gray-400">
             Advanced dermatology AI with explainable results
           </p>
         </motion.div>
@@ -327,8 +327,8 @@ Return a JSON response:
               exit={{ opacity: 0, y: -20 }}
               className="space-y-6"
             >
-              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-                <h2 className="text-lg font-semibold text-slate-800 mb-4">Upload Image</h2>
+              <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 border border-slate-100 dark:border-gray-700 shadow-sm transition-colors duration-200">
+                <h2 className="text-lg font-semibold text-slate-800 dark:text-white mb-4">Upload Image</h2>
                 <ImageUploader onImageUploaded={handleImageUploaded} />
                 
                 {imageUrl && (
@@ -367,14 +367,14 @@ Return a JSON response:
               </div>
 
               {/* AI Transparency Info */}
-              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 border border-indigo-100">
+              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-2xl p-6 border border-indigo-100 dark:border-indigo-800 transition-colors duration-200">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center shrink-0">
                     <Brain className="w-5 h-5 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-800 mb-1">How Our AI Works</h3>
-                    <p className="text-sm text-slate-600 mb-3">
+                    <h3 className="font-semibold text-slate-800 dark:text-white mb-1">How Our AI Works</h3>
+                    <p className="text-sm text-slate-600 dark:text-gray-300 mb-3">
                       Our model uses a Vision Transformer architecture trained on 500,000+ clinically 
                       labeled images with equal representation across all 6 Fitzpatrick skin types.
                     </p>
@@ -420,10 +420,10 @@ Return a JSON response:
                   <Loader2 className="w-12 h-12 text-teal-600 animate-spin" />
                 </div>
               </div>
-              <h2 className="text-2xl font-semibold text-slate-800 mt-6 mb-2">
+              <h2 className="text-2xl font-semibold text-slate-800 dark:text-white mt-6 mb-2">
                 Analyzing Your Image
               </h2>
-              <p className="text-slate-600 max-w-md mx-auto">
+              <p className="text-slate-600 dark:text-gray-400 max-w-md mx-auto">
                 Our AI is examining visible characteristics, checking for red flags, 
                 and considering your medical context...
               </p>
@@ -448,8 +448,8 @@ Return a JSON response:
               )}
 
               {/* Heatmap Visualization */}
-              <div className="bg-white rounded-2xl p-6 border border-slate-100">
-                <h3 className="text-lg font-semibold text-slate-800 mb-4">
+              <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 border border-slate-100 dark:border-gray-700 transition-colors duration-200">
+                <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-4">
                   AI Analysis (Explainable AI)
                 </h3>
                 <HeatmapOverlay 
@@ -460,7 +460,7 @@ Return a JSON response:
 
               {/* Results Tabs */}
               <Tabs value={activeResultTab} onValueChange={setActiveResultTab}>
-                <TabsList className="w-full justify-start bg-slate-100 p-1 rounded-xl">
+                <TabsList className="w-full justify-start bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                   <TabsTrigger value="overview" className="rounded-lg">Overview</TabsTrigger>
                   <TabsTrigger value="details" className="rounded-lg">Details</TabsTrigger>
                   <TabsTrigger value="actions" className="rounded-lg">Actions</TabsTrigger>
@@ -469,7 +469,7 @@ Return a JSON response:
                 <TabsContent value="overview" className="space-y-4 mt-4">
                   {/* Top Conditions */}
                   <div className="space-y-3">
-                    <h2 className="text-xl font-semibold text-slate-800">
+                    <h2 className="text-xl font-semibold text-slate-800 dark:text-white">
                       {analysisResult.top_conditions?.length > 0 && 
                        analysisResult.top_conditions.some(c => c.confidence > 30)
                         ? 'Possible Conditions'

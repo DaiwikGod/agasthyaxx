@@ -463,7 +463,7 @@ export default function Database() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-[#1C1C1E] dark:to-[#2C2C2E] transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Header */}
         <motion.div
@@ -474,8 +474,8 @@ export default function Database() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 shadow-lg shadow-blue-200 mb-4">
             <BookOpen className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-slate-900 mb-2">Condition Database</h1>
-          <p className="text-slate-600">
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Condition Database</h1>
+          <p className="text-slate-600 dark:text-gray-400">
             Browse our comprehensive library of skin conditions
           </p>
         </motion.div>
@@ -488,12 +488,12 @@ export default function Database() {
               placeholder="Search conditions..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-12 h-14 text-lg rounded-xl border-slate-200"
+              className="pl-12 h-14 text-lg rounded-xl border-slate-200 dark:border-gray-700 dark:bg-[#2C2C2E] dark:text-white"
             />
           </div>
           
           <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
-            <TabsList className="w-full justify-start overflow-x-auto flex-nowrap bg-slate-100 p-1 rounded-xl">
+            <TabsList className="w-full justify-start overflow-x-auto flex-nowrap bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
               {categories.map(cat => (
                 <TabsTrigger 
                   key={cat.value} 
@@ -520,7 +520,7 @@ export default function Database() {
                 onClick={() => setSelectedCondition(condition)}
                 className="group cursor-pointer"
               >
-                <div className="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300">
+                <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl overflow-hidden border border-slate-100 dark:border-gray-700 hover:border-slate-200 dark:hover:border-gray-600 hover:shadow-xl transition-all duration-300">
                   {/* Removed image section - simplified card */}
                   <div className="p-5">
                     <Badge 
@@ -535,13 +535,13 @@ export default function Database() {
                     >
                       {condition.category}
                     </Badge>
-                    <h3 className="font-semibold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors text-lg">
+                    <h3 className="font-semibold text-slate-800 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-lg">
                       {condition.name}
                     </h3>
-                    <p className="text-sm text-slate-600 line-clamp-2">
+                    <p className="text-sm text-slate-600 dark:text-gray-400 line-clamp-2">
                       {condition.description}
                     </p>
-                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-slate-100 dark:border-gray-700">
                       <span className={`text-xs font-medium capitalize px-2 py-1 rounded-full
                         ${condition.severity === 'mild' ? 'bg-green-100 text-green-700' : ''}
                         ${condition.severity === 'moderate' ? 'bg-amber-100 text-amber-700' : ''}
@@ -572,13 +572,13 @@ export default function Database() {
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+                className="bg-white dark:bg-[#2C2C2E] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
-              >
+                >
                 {/* Simplified header without image */}
-                <div className="border-b border-slate-100 px-6 py-6">
+                <div className="border-b border-slate-100 dark:border-gray-700 px-6 py-6">
                   <div className="flex items-start justify-between mb-3">
-                    <Badge className="capitalize bg-blue-100 text-blue-700">
+                    <Badge className="capitalize bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
                       {selectedCondition.category}
                     </Badge>
                     <Button
@@ -590,17 +590,17 @@ export default function Database() {
                       <X className="w-5 h-5" />
                     </Button>
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-900">{selectedCondition.name}</h2>
+                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{selectedCondition.name}</h2>
                 </div>
 
                 <div className="p-6 space-y-6">
-                  <p className="text-slate-600">{selectedCondition.description}</p>
+                  <p className="text-slate-600 dark:text-gray-300">{selectedCondition.description}</p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-red-50 border border-red-100">
+                    <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800">
                       <div className="flex items-center gap-2 mb-3">
                         <AlertCircle className="w-5 h-5 text-red-600" />
-                        <h3 className="font-semibold text-slate-800">Symptoms</h3>
+                        <h3 className="font-semibold text-slate-800 dark:text-white">Symptoms</h3>
                       </div>
                       <ul className="space-y-1">
                         {selectedCondition.symptoms.map((s, i) => (
@@ -612,7 +612,7 @@ export default function Database() {
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-blue-50 border border-blue-100">
+                    <div className="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800">
                       <div className="flex items-center gap-2 mb-3">
                         <ExternalLink className="w-5 h-5 text-blue-600" />
                         <h3 className="font-semibold text-slate-800">Causes</h3>
@@ -627,7 +627,7 @@ export default function Database() {
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+                    <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800">
                       <div className="flex items-center gap-2 mb-3">
                         <Shield className="w-5 h-5 text-emerald-600" />
                         <h3 className="font-semibold text-slate-800">Prevention</h3>
@@ -642,7 +642,7 @@ export default function Database() {
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-purple-50 border border-purple-100">
+                    <div className="p-4 rounded-xl bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800">
                       <div className="flex items-center gap-2 mb-3">
                         <Pill className="w-5 h-5 text-purple-600" />
                         <h3 className="font-semibold text-slate-800">Treatment</h3>
@@ -658,8 +658,8 @@ export default function Database() {
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <p className="text-sm text-slate-600">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-gray-700">
+                    <p className="text-sm text-slate-600 dark:text-gray-300">
                       <span className="font-medium">Disclaimer:</span> This information is for educational purposes only. 
                       Always consult a healthcare professional for accurate diagnosis and treatment.
                     </p>
