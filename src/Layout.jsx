@@ -7,13 +7,14 @@ import {
   Camera, 
   BookOpen, 
   Clock,
-  User
+  User,
+  MessageCircle
 } from 'lucide-react';
 
 const navItems = [
   { name: 'Home', icon: Home, page: 'Home' },
   { name: 'Scan', icon: Camera, page: 'Analyze', isCenter: true },
-  { name: 'History', icon: Clock, page: 'Progress' },
+  { name: 'AI Chat', icon: MessageCircle, page: 'Chat' },
   { name: 'Encyclopedia', icon: BookOpen, page: 'Database' },
   { name: 'Profile', icon: User, page: 'Profiles' },
 ];
