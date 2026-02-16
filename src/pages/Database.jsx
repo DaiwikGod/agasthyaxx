@@ -417,6 +417,14 @@ const conditions = [
       'Dyskeratosis Congenita', 'Hidrotic Ectodermal Dysplasia (Clouston Syndrome)', 'Nail-Patella Syndrome', 'Coffin-Siris Syndrome', 'DOOR Syndrome'
     ];
     
+    const images = [
+      `https://via.placeholder.com/300x200/e3f2fd/1976d2?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`,
+      `https://via.placeholder.com/300x200/fce4ec/c2185b?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`,
+      `https://via.placeholder.com/300x200/f3e5f5/8e24aa?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`,
+      `https://via.placeholder.com/300x200/fff3e0/f57c00?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`,
+      `https://via.placeholder.com/300x200/e8f5e9/43a047?text=${encodeURIComponent(conditionNames[i % conditionNames.length] || `Condition ${num}`)}`
+    ];
+    
     return {
       id: num,
       name: conditionNames[i % conditionNames.length] || `Skin Condition ${num}`,
