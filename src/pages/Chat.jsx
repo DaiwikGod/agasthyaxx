@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import Logo from '@/components/ui/logo';
 import { 
   Send, 
   Bot, 
@@ -169,10 +170,8 @@ End any substantial health or rash-related answer with a reminder that this is f
     <div className="flex flex-col h-screen bg-[#FAF7F2] dark:bg-[#171719] transition-colors duration-200">
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] dark:from-[#096B78] dark:to-[#0A7E8C] px-6 pt-12 pb-6 shadow-md">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center">
-            <Bot className="w-6 h-6 text-white" />
-          </div>
+        <div className="flex items-center gap-3 mb-4">
+          <Logo size="small" showText={false} className="opacity-90" />
           <div>
             <h1 className="text-white text-[22px] font-bold">AI Chat Guide</h1>
             <p className="text-white/80 text-[13px]">Ask me about your skin health</p>

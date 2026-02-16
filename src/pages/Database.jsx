@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import Logo from '@/components/ui/logo';
 import { 
   Search, 
   BookOpen, 
@@ -471,9 +472,7 @@ export default function Database() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8"
         >
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 shadow-lg shadow-blue-200 mb-4">
-            <BookOpen className="w-8 h-8 text-white" />
-          </div>
+          <Logo size="large" className="justify-center mb-4" />
           <h1 className="text-3xl font-bold text-slate-900 dark:text-[#F5F5F5] mb-2">Condition Database</h1>
           <p className="text-slate-600 dark:text-[#A1A1AA]">
             Browse our comprehensive library of skin conditions
