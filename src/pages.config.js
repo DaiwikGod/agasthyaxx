@@ -53,12 +53,12 @@ import Database from './pages/Database';
 import Education from './pages/Education';
 import Home from './pages/Home';
 import Presentation from './pages/Presentation';
+import Privacy from './pages/Privacy';
 import Profiles from './pages/Profiles';
 import Progress from './pages/Progress';
 import Settings from './pages/Settings';
-import Transparency from './pages/Transparency';
-import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import Transparency from './pages/Transparency';
 import __Layout from './Layout.jsx';
 
 
@@ -69,12 +69,12 @@ export const PAGES = {
     "Education": Education,
     "Home": Home,
     "Presentation": Presentation,
+    "Privacy": Privacy,
     "Profiles": Profiles,
     "Progress": Progress,
     "Settings": Settings,
-    "Transparency": Transparency,
-    "Privacy": Privacy,
     "Terms": Terms,
+    "Transparency": Transparency,
 }
 
 export const pagesConfig = {

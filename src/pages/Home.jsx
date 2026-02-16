@@ -15,7 +15,8 @@ import {
   Droplet,
   Activity,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Settings as SettingsIcon
 } from 'lucide-react';
 import { format } from 'date-fns';
 
@@ -85,6 +86,16 @@ export default function Home() {
     <div className="min-h-screen bg-[#FAF7F2]">
       {/* Hero Header with Gradient */}
       <div className="relative bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] pb-32 pt-12 px-6 overflow-hidden">
+        {/* Settings Button - Top Right */}
+        <Link to={createPageUrl('Settings')} className="absolute top-4 right-4 z-20">
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"
+          >
+            <SettingsIcon className="w-5 h-5 text-white" />
+          </motion.button>
+        </Link>
+
         {/* Decorative wave */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">

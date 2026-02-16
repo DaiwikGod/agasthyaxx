@@ -521,15 +521,10 @@ export default function Database() {
                 className="group cursor-pointer"
               >
                 <div className="bg-white rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200 hover:shadow-xl transition-all duration-300">
-                  <div className="relative h-40 overflow-hidden">
-                    <img 
-                      src={condition.image} 
-                      alt={condition.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                  {/* Removed image section - simplified card */}
+                  <div className="p-5">
                     <Badge 
-                      className={`absolute top-3 right-3 capitalize
+                      className={`mb-3 capitalize
                         ${condition.category === 'inflammatory' ? 'bg-orange-100 text-orange-700' : ''}
                         ${condition.category === 'autoimmune' ? 'bg-purple-100 text-purple-700' : ''}
                         ${condition.category === 'allergic' ? 'bg-pink-100 text-pink-700' : ''}
@@ -540,9 +535,7 @@ export default function Database() {
                     >
                       {condition.category}
                     </Badge>
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-semibold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">
+                    <h3 className="font-semibold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors text-lg">
                       {condition.name}
                     </h3>
                     <p className="text-sm text-slate-600 line-clamp-2">
@@ -582,27 +575,22 @@ export default function Database() {
                 className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="relative h-56">
-                  <img 
-                    src={selectedCondition.image} 
-                    alt={selectedCondition.name}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    className="absolute top-4 right-4 text-white hover:bg-white/20 rounded-full"
-                    onClick={() => setSelectedCondition(null)}
-                  >
-                    <X className="w-5 h-5" />
-                  </Button>
-                  <div className="absolute bottom-4 left-6 right-6">
-                    <Badge className="mb-2 capitalize bg-white/20 text-white border-white/30">
+                {/* Simplified header without image */}
+                <div className="border-b border-slate-100 px-6 py-6">
+                  <div className="flex items-start justify-between mb-3">
+                    <Badge className="capitalize bg-blue-100 text-blue-700">
                       {selectedCondition.category}
                     </Badge>
-                    <h2 className="text-2xl font-bold text-white">{selectedCondition.name}</h2>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="hover:bg-slate-100 rounded-full"
+                      onClick={() => setSelectedCondition(null)}
+                    >
+                      <X className="w-5 h-5" />
+                    </Button>
                   </div>
+                  <h2 className="text-2xl font-bold text-slate-900">{selectedCondition.name}</h2>
                 </div>
 
                 <div className="p-6 space-y-6">

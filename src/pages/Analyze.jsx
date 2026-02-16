@@ -23,6 +23,7 @@ import { createPageUrl } from '@/utils';
 import ImageUploader from '@/components/ui/ImageUploader';
 import UnifiedQuestionnaire from '@/components/questionnaire/UnifiedQuestionnaire';
 import ConditionCard from '@/components/analysis/ConditionCard';
+import ConditionDetailsModal from '@/components/analysis/ConditionDetailsModal';
 import FeatureAnalysis from '@/components/analysis/FeatureAnalysis';
 import RecommendationsList from '@/components/analysis/RecommendationsList';
 import SymptomsMonitor from '@/components/analysis/SymptomsMonitor';
@@ -47,6 +48,7 @@ export default function Analyze() {
   const [questionnaireData, setQuestionnaireData] = useState(null);
   const [analysisResult, setAnalysisResult] = useState(null);
   const [activeResultTab, setActiveResultTab] = useState('overview');
+  const [selectedConditionForModal, setSelectedConditionForModal] = useState(null);
 
   const { data: userProfile } = useQuery({
     queryKey: ['user-profile'],
@@ -467,13 +469,42 @@ Return a JSON response:
                 <TabsContent value="overview" className="space-y-4 mt-4">
                   {/* Top Conditions */}
                   <div className="space-y-3">
-                    <h2 className="text-xl font-semibold text-slate-800">Possible Conditions</h2>
-                    {analysisResult.top_conditions?.map((condition, index) => (
+                    <h2 className="text-xl font-semibold text-slate-800">
+                      {analysisResult.top_conditions?.length > 0 && 
+                       analysisResult.top_conditions.some(c => c.confidence > 30)
+                        ? 'Possible Conditions'
+                        : 'Analysis Complete'}
+                    </h2>
+                    
+                    {/* Healthy skin message when no significant conditions detected */}
+                    {analysisResult.top_conditions?.length > 0 && 
+                     !analysisResult.top_conditions.some(c => c.confidence > 30) && (
+                      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6">
+                        <div className="flex items-start gap-4">
+                          <div className="w-12 h-12 rounded-xl bg-emerald-500 flex items-center justify-center shrink-0">
+                            <Sparkles className="w-6 h-6 text-white" />
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-semibold text-emerald-900 mb-1">
+                              Your skin appears healthy
+                            </h3>
+                            <p className="text-emerald-800 text-sm leading-relaxed">
+                              Based on this photo, we haven't detected any obvious dermatological issues. 
+                              Your skin looks normal and healthy. If you have concerns, consider consulting 
+                              a dermatologist for a professional evaluation.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Show conditions only if confidence is meaningful */}
+                    {analysisResult.top_conditions?.filter(c => c.confidence > 30).map((condition, index) => (
                       <div key={index}>
                         <ConditionCard
                           condition={condition}
                           rank={index + 1}
-                          onClick={() => {}}
+                          onClick={() => setSelectedConditionForModal(condition)}
                         />
                         {condition.explanation && (
                           <div className="mt-2 ml-14 p-3 rounded-lg bg-slate-50 text-sm text-slate-600">
@@ -560,6 +591,13 @@ Return a JSON response:
                   </Link>
                 </div>
               </div>
+
+              {/* Condition Details Modal */}
+              <ConditionDetailsModal
+                condition={selectedConditionForModal}
+                isOpen={!!selectedConditionForModal}
+                onClose={() => setSelectedConditionForModal(null)}
+              />
             </motion.div>
           )}
         </AnimatePresence>

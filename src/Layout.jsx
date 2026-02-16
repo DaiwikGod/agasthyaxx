@@ -14,7 +14,7 @@ import {
 const navItems = [
   { name: 'Home', icon: Home, page: 'Home' },
   { name: 'Scan', icon: Camera, page: 'Analyze', isCenter: true },
-  { name: 'AI Chat', icon: MessageCircle, page: 'Chat' },
+  { name: 'History', icon: Clock, page: 'Progress' },
   { name: 'Encyclopedia', icon: BookOpen, page: 'Database' },
   { name: 'Profile', icon: User, page: 'Profiles' },
 ];

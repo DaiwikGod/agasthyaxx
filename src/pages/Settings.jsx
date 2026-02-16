@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Input } from '@/components/ui/input';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
@@ -14,7 +15,9 @@ import {
   FileText,
   Shield,
   HelpCircle,
-  BookOpen
+  BookOpen,
+  Mail,
+  User as UserIcon
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -38,6 +41,11 @@ export default function Settings() {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'system');
   const [language, setLanguage] = useState(localStorage.getItem('language') || 'en');
   const [offlineMode, setOfflineMode] = useState(localStorage.getItem('offlineMode') === 'true');
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
+  const [profileData, setProfileData] = useState({
+    full_name: '',
+    email: ''
+  });
 
   const { data: user } = useQuery({
     queryKey: ['current-user-settings'],
@@ -49,6 +57,15 @@ export default function Settings() {
       }
     }
   });
+
+  useEffect(() => {
+    if (user) {
+      setProfileData({
+        full_name: user.full_name || '',
+        email: user.email || ''
+      });
+    }
+  }, [user]);
 
   useEffect(() => {
     // Apply theme
@@ -85,6 +102,23 @@ export default function Settings() {
   const handleStartTutorial = () => {
     localStorage.setItem('showTutorial', 'true');
     window.location.reload();
+  };
+
+  const handleSaveProfile = async () => {
+    try {
+      await base44.auth.updateMe(profileData);
+      setIsEditingProfile(false);
+      // Force refetch user data
+      window.location.reload();
+    } catch (error) {
+      console.error('Failed to update profile:', error);
+    }
+  };
+
+  const handleContactUs = () => {
+    const subject = encodeURIComponent('AgasthyaX Support Request');
+    const body = encodeURIComponent('Hello AgasthyaX Support Team,\n\nI need help with:\n\n');
+    window.location.href = `mailto:support@agasthyax.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -196,6 +230,80 @@ export default function Settings() {
           </div>
         </motion.div>
 
+        {/* Profile Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35 }}
+          className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
+        >
+          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white mb-4">Personal Information</h2>
+          
+          {!isEditingProfile ? (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <UserIcon className="w-5 h-5 text-[#0A7E8C]" />
+                  <div>
+                    <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Name</p>
+                    <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">
+                      {user?.full_name || 'Not set'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <Mail className="w-5 h-5 text-[#0A7E8C]" />
+                  <div>
+                    <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Email</p>
+                    <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">
+                      {user?.email || 'Not set'}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <Button
+                variant="outline"
+                className="w-full"
+                onClick={() => setIsEditingProfile(true)}
+              >
+                Edit Information
+              </Button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  value={profileData.full_name}
+                  onChange={(e) => setProfileData({ ...profileData, full_name: e.target.value })}
+                  className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-[#1A1A1A] text-slate-900 dark:text-white"
+                  placeholder="Your name"
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="flex-1"
+                  onClick={() => setIsEditingProfile(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  className="flex-1 bg-[#0A7E8C] hover:bg-[#096B78]"
+                  onClick={handleSaveProfile}
+                >
+                  Save Changes
+                </Button>
+              </div>
+            </div>
+          )}
+        </motion.div>
+
         {/* Tutorial Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -213,6 +321,14 @@ export default function Settings() {
             >
               <HelpCircle className="w-5 h-5 mr-3 text-[#0A7E8C]" />
               <span className="text-[15px]">Replay Tutorial</span>
+            </Button>
+            <Button
+              variant="outline"
+              className="w-full justify-start"
+              onClick={handleContactUs}
+            >
+              <Mail className="w-5 h-5 mr-3 text-[#0A7E8C]" />
+              <span className="text-[15px]">Contact Us</span>
             </Button>
           </div>
         </motion.div>
