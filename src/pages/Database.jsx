@@ -604,7 +604,7 @@ export default function Database() {
                       </div>
                       <ul className="space-y-1">
                         {selectedCondition.symptoms.map((s, i) => (
-                          <li key={i} className="text-sm text-slate-600 flex items-start gap-2">
+                          <li key={i} className="text-sm text-slate-600 dark:text-gray-300 flex items-start gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-2 shrink-0" />
                             {s}
                           </li>
@@ -619,7 +619,7 @@ export default function Database() {
                       </div>
                       <ul className="space-y-1">
                         {selectedCondition.causes.map((c, i) => (
-                          <li key={i} className="text-sm text-slate-600 flex items-start gap-2">
+                          <li key={i} className="text-sm text-slate-600 dark:text-gray-300 flex items-start gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0" />
                             {c}
                           </li>
@@ -634,7 +634,7 @@ export default function Database() {
                       </div>
                       <ul className="space-y-1">
                         {selectedCondition.prevention.map((p, i) => (
-                          <li key={i} className="text-sm text-slate-600 flex items-start gap-2">
+                          <li key={i} className="text-sm text-slate-600 dark:text-gray-300 flex items-start gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
                             {p}
                           </li>
@@ -649,7 +649,7 @@ export default function Database() {
                       </div>
                       <ul className="space-y-1">
                         {selectedCondition.treatment.map((t, i) => (
-                          <li key={i} className="text-sm text-slate-600 flex items-start gap-2">
+                          <li key={i} className="text-sm text-slate-600 dark:text-gray-300 flex items-start gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 shrink-0" />
                             {t}
                           </li>
