@@ -56,6 +56,7 @@ import Profiles from './pages/Profiles';
 import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Transparency from './pages/Transparency';
+import Chat from './pages/Chat';
 import __Layout from './Layout.jsx';
 
 
@@ -69,6 +70,7 @@ export const PAGES = {
     "Progress": Progress,
     "Settings": Settings,
     "Transparency": Transparency,
+    "Chat": Chat,
 }
 
 export const pagesConfig = {

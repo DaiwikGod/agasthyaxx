@@ -32,12 +32,6 @@ const quickActions = [
     icon: TrendingUp,
     link: 'Progress',
     gradient: 'from-[#6DBB8A] to-[#5AA878]'
-  },
-  {
-    title: 'Ask a Symptom',
-    icon: Activity,
-    link: 'Analyze',
-    gradient: 'from-[#E8735A] to-[#D96651]'
   }
 ];
 
@@ -151,7 +145,7 @@ export default function Home() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="grid grid-cols-3 gap-4 mb-8"
+          className="grid grid-cols-2 gap-4 mb-8"
         >
           {quickActions.map((action, index) => (
             <Link key={index} to={createPageUrl(action.link)}>
