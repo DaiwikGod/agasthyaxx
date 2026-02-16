@@ -34,26 +34,7 @@ const quickActions = [
   }
 ];
 
-const learnCards = [
-  {
-    title: 'Understanding Eczema',
-    description: 'Learn to identify and manage atopic dermatitis',
-    gradient: 'from-blue-400 to-indigo-500',
-    link: 'Database'
-  },
-  {
-    title: 'Sun Safety Quiz',
-    description: 'Test your UV protection knowledge',
-    gradient: 'from-amber-400 to-orange-500',
-    link: 'Education'
-  },
-  {
-    title: 'Skin Type Guide',
-    description: 'Discover your Fitzpatrick classification',
-    gradient: 'from-purple-400 to-pink-500',
-    link: 'Profiles'
-  }
-];
+const learnCards = [];
 
 export default function Home() {
   const [userName, setUserName] = useState('Guest');
@@ -242,40 +223,7 @@ export default function Home() {
           )}
         </motion.div>
 
-        {/* Learn Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="mb-8"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[#2C2C2E] text-[22px] font-bold">Learn</h2>
-          </div>
 
-          <div className="flex gap-4 overflow-x-auto pb-2 -mx-6 px-6 scrollbar-hide">
-            {learnCards.map((card, index) => (
-              <Link key={index} to={createPageUrl(card.link)}>
-                <motion.div
-                  whileTap={{ scale: 0.97 }}
-                  className="min-w-[280px] bg-white rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-shadow"
-                >
-                  <div className={`h-32 bg-gradient-to-br ${card.gradient} flex items-center justify-center`}>
-                    <Sparkles className="w-12 h-12 text-white opacity-80" />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-[#2C2C2E] text-[15px] font-semibold mb-1">
-                      {card.title}
-                    </h3>
-                    <p className="text-[#B0B3B8] text-[13px] leading-[1.5]">
-                      {card.description}
-                    </p>
-                  </div>
-                </motion.div>
-              </Link>
-            ))}
-          </div>
-        </motion.div>
 
         {/* Trust Indicators */}
         <motion.div
