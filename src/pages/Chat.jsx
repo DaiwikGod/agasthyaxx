@@ -4,7 +4,6 @@ import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import Logo from '@/components/ui/logo';
 import { 
   Send, 
   Bot, 
@@ -167,11 +166,13 @@ End any substantial health or rash-related answer with a reminder that this is f
   };
 
   return (
-    <div className="flex flex-col h-screen bg-[#FAF7F2] dark:bg-[#171719] transition-colors duration-200">
+    <div className="flex flex-col h-screen bg-[#FAF7F2] dark:bg-[#1C1C1E] transition-colors duration-200">
       {/* Header */}
       <div className="bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] dark:from-[#096B78] dark:to-[#0A7E8C] px-6 pt-12 pb-6 shadow-md">
-        <div className="flex items-center gap-3 mb-4">
-          <Logo size="small" showText={false} className="opacity-90" />
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+            <Bot className="w-6 h-6 text-white" />
+          </div>
           <div>
             <h1 className="text-white text-[22px] font-bold">AI Chat Guide</h1>
             <p className="text-white/80 text-[13px]">Ask me about your skin health</p>
@@ -215,11 +216,11 @@ End any substantial health or rash-related answer with a reminder that this is f
 
               <div className={`max-w-[80%] rounded-2xl px-4 py-3 ${
                 message.role === 'user'
-                  ? 'bg-[#0A7E8C] dark:bg-[#0D9DAD] text-white'
-                  : 'bg-white dark:bg-[#27272A] shadow-sm border border-[#B0B3B8]/20 dark:border-[#3F3F46]'
+                  ? 'bg-[#0A7E8C] text-white'
+                  : 'bg-white dark:bg-[#2C2C2E] shadow-sm border border-[#B0B3B8]/20 dark:border-gray-700'
               }`}>
                 <p className={`text-[15px] leading-[1.6] whitespace-pre-wrap ${
-                  message.role === 'user' ? 'text-white' : 'text-[#2C2C2E] dark:text-[#E5E5E7]'
+                  message.role === 'user' ? 'text-white' : 'text-[#2C2C2E] dark:text-[#FAF7F2]'
                 }`}>
                   {message.content}
                 </p>
@@ -234,13 +235,13 @@ End any substantial health or rash-related answer with a reminder that this is f
             animate={{ opacity: 1 }}
             className="flex gap-3"
           >
-            <div className="w-8 h-8 rounded-full bg-white dark:bg-[#27272A] border-2 border-[#0A7E8C] dark:border-[#4FD1C5] flex items-center justify-center shrink-0">
-              <Bot className="w-5 h-5 text-[#0A7E8C] dark:text-[#4FD1C5]" />
+            <div className="w-8 h-8 rounded-full bg-white dark:bg-[#2C2C2E] border-2 border-[#0A7E8C] dark:border-[#1DA2B3] flex items-center justify-center shrink-0">
+              <Bot className="w-5 h-5 text-[#0A7E8C] dark:text-[#1DA2B3]" />
             </div>
-            <div className="bg-white dark:bg-[#27272A] rounded-2xl px-4 py-3 shadow-sm border border-[#B0B3B8]/20 dark:border-[#3F3F46]">
+            <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl px-4 py-3 shadow-sm border border-[#B0B3B8]/20 dark:border-gray-700">
               <div className="flex items-center gap-2">
-                <Loader2 className="w-4 h-4 text-[#0A7E8C] dark:text-[#4FD1C5] animate-spin" />
-                <span className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[13px]">Thinking...</span>
+                <Loader2 className="w-4 h-4 text-[#0A7E8C] animate-spin" />
+                <span className="text-[#B0B3B8] text-[13px]">Thinking...</span>
               </div>
             </div>
           </motion.div>
@@ -250,7 +251,7 @@ End any substantial health or rash-related answer with a reminder that this is f
       </div>
 
       {/* Input */}
-      <div className="px-6 pb-6 pt-3 bg-white dark:bg-[#27272A] border-t border-[#B0B3B8]/20 dark:border-[#3F3F46] transition-colors duration-200">
+      <div className="px-6 pb-6 pt-3 bg-white dark:bg-[#2C2C2E] border-t border-[#B0B3B8]/20 dark:border-gray-700 transition-colors duration-200">
         <div className="flex items-end gap-3">
           <div className="flex-1 relative">
             <Input
@@ -258,7 +259,7 @@ End any substantial health or rash-related answer with a reminder that this is f
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Ask about your skin health..."
-              className="h-12 pr-12 rounded-xl border-[#B0B3B8]/30 dark:border-[#3F3F46] dark:bg-[#3F3F46] dark:text-[#E5E5E7] dark:placeholder-[#A1A1AA]"
+              className="h-12 pr-12 rounded-xl border-[#B0B3B8]/30"
               disabled={isLoading}
             />
           </div>

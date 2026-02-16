@@ -5,7 +5,6 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
-import Logo from '@/components/ui/logo';
 import { 
   Camera, 
   TrendingUp, 
@@ -98,21 +97,18 @@ export default function Home() {
 
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#171719] transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#1C1C1E] transition-colors duration-200">
       {/* Hero Header with Gradient */}
       <div className="relative bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] dark:from-[#096B78] dark:to-[#0A7E8C] pb-32 pt-12 px-6 overflow-hidden">
-        {/* Header with Logo and Settings */}
-        <div className="flex justify-between items-center mb-6 relative z-20">
-          <Logo size="small" showText={false} className="opacity-90" />
-          <Link to={createPageUrl('Settings')}>
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"
-            >
-              <SettingsIcon className="w-5 h-5 text-white" />
-            </motion.button>
-          </Link>
-        </div>
+        {/* Settings Button - Top Right */}
+        <Link to={createPageUrl('Settings')} className="absolute top-4 right-4 z-20">
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"
+          >
+            <SettingsIcon className="w-5 h-5 text-white" />
+          </motion.button>
+        </Link>
 
         {/* Decorative wave */}
         <div className="absolute bottom-0 left-0 right-0">
@@ -127,7 +123,7 @@ export default function Home() {
           className="relative z-10"
         >
           <h1 className="text-white text-[28px] font-bold mb-2">
-            Hi, {userName}
+            Hi, {userName}, welcome to AgasthyaX
           </h1>
           <p className="text-white/90 text-[15px] leading-[1.5]">
             {!userProfile?.display_name && !user?.full_name ? 
@@ -165,12 +161,12 @@ export default function Home() {
             <Link key={index} to={createPageUrl(action.link)}>
               <motion.div
                 whileTap={{ scale: 0.97 }}
-                className="bg-white dark:bg-[#27272A] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-all duration-200"
+                className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-all duration-200"
               >
                 <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${action.gradient} flex items-center justify-center mb-3 mx-auto`}>
                   <action.icon className="w-6 h-6 text-white" strokeWidth={2} />
                 </div>
-                <p className="text-[#2C2C2E] dark:text-[#E5E5E7] text-[13px] font-semibold text-center leading-tight">
+                <p className="text-[#2C2C2E] dark:text-white text-[13px] font-semibold text-center leading-tight">
                   {action.title}
                 </p>
               </motion.div>
@@ -186,7 +182,7 @@ export default function Home() {
           className="mb-8"
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[#2C2C2E] dark:text-[#F5F5F5] text-[22px] font-bold">Recent Activity</h2>
+            <h2 className="text-[#2C2C2E] dark:text-white text-[22px] font-bold">Recent Activity</h2>
             {recentScans.length > 0 && (
               <Link to={createPageUrl('Progress')}>
                 <Button variant="ghost" size="sm" className="text-[#0A7E8C] text-[13px] font-medium">
@@ -198,12 +194,12 @@ export default function Home() {
           </div>
 
           {recentScans.length === 0 ? (
-            <div className="bg-white dark:bg-[#27272A] rounded-2xl p-8 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] text-center transition-colors duration-200">
+            <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-8 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] text-center transition-colors duration-200">
               <div className="w-16 h-16 rounded-full bg-[#0A7E8C]/10 flex items-center justify-center mx-auto mb-4">
                 <Camera className="w-8 h-8 text-[#0A7E8C]" />
               </div>
-              <h3 className="text-[#2C2C2E] dark:text-[#F5F5F5] text-[18px] font-semibold mb-2">No scans yet</h3>
-              <p className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[15px] mb-6 leading-[1.5]">
+              <h3 className="text-[#2C2C2E] dark:text-white text-[18px] font-semibold mb-2">No scans yet</h3>
+              <p className="text-[#B0B3B8] dark:text-gray-400 text-[15px] mb-6 leading-[1.5]">
                 Start your skin health journey with your first AI analysis
               </p>
               <Link to={createPageUrl('Analyze')}>
@@ -222,7 +218,7 @@ export default function Home() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 + index * 0.05 }}
                     whileTap={{ scale: 0.98 }}
-                    className="bg-white dark:bg-[#27272A] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-all duration-200"
+                    className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-all duration-200"
                   >
                     <div className="flex items-center gap-4">
                       {scan.image_url && (
@@ -233,19 +229,19 @@ export default function Home() {
                         />
                       )}
                       <div className="flex-1">
-                        <h3 className="text-[#0A7E8C] dark:text-[#4FD1C5] text-[15px] font-semibold mb-1">
+                        <h3 className="text-[#0A7E8C] dark:text-[#1DA2B3] text-[15px] font-semibold mb-1">
                           {scan.top_conditions?.[0]?.name || 'Analysis Complete'}
                         </h3>
                         {scan.top_conditions?.[0]?.confidence && (
-                          <p className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[13px] mb-1">
+                          <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px] mb-1">
                             {scan.top_conditions[0].confidence}% confidence
                           </p>
                         )}
-                        <p className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[13px]">
+                        <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px]">
                           {format(new Date(scan.created_date), 'MMM d, yyyy')}
                         </p>
                       </div>
-                      <ChevronRight className="w-5 h-5 text-[#B0B3B8] dark:text-[#71717A]" />
+                      <ChevronRight className="w-5 h-5 text-[#B0B3B8] dark:text-gray-500" />
                     </div>
                   </motion.div>
                 </Link>
@@ -264,19 +260,19 @@ export default function Home() {
           className="grid grid-cols-2 gap-4 mb-8"
         >
           <Link to={createPageUrl('Transparency')}>
-            <div className="bg-white dark:bg-[#27272A] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] transition-colors duration-200">
-              <Brain className="w-10 h-10 text-[#0A7E8C] dark:text-[#4FD1C5] mb-3" strokeWidth={2} />
-              <h3 className="text-[#2C2C2E] dark:text-[#F5F5F5] text-[15px] font-semibold mb-1">AI Transparency</h3>
-              <p className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[13px] leading-[1.5]">
+            <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] transition-colors duration-200">
+              <Brain className="w-10 h-10 text-[#0A7E8C] dark:text-[#1DA2B3] mb-3" strokeWidth={2} />
+              <h3 className="text-[#2C2C2E] dark:text-white text-[15px] font-semibold mb-1">AI Transparency</h3>
+              <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px] leading-[1.5]">
                 See how our model works
               </p>
             </div>
           </Link>
           <Link to={createPageUrl('Database')}>
-            <div className="bg-white dark:bg-[#27272A] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.4)] transition-colors duration-200">
-              <BookOpen className="w-10 h-10 text-[#0A7E8C] dark:text-[#4FD1C5] mb-3" strokeWidth={2} />
-              <h3 className="text-[#2C2C2E] dark:text-[#F5F5F5] text-[15px] font-semibold mb-1">500+ Conditions</h3>
-              <p className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[13px] leading-[1.5]">
+            <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] transition-colors duration-200">
+              <BookOpen className="w-10 h-10 text-[#0A7E8C] dark:text-[#1DA2B3] mb-3" strokeWidth={2} />
+              <h3 className="text-[#2C2C2E] dark:text-white text-[15px] font-semibold mb-1">500+ Conditions</h3>
+              <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px] leading-[1.5]">
                 Browse our encyclopedia
               </p>
             </div>
@@ -290,8 +286,13 @@ export default function Home() {
           transition={{ delay: 0.6 }}
           className="text-center pb-8"
         >
-          <Logo size="small" className="justify-center mb-2" />
-          <p className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[13px]">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] flex items-center justify-center">
+              <Shield className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-[#2C2C2E] dark:text-white text-[18px] font-bold">AgasthyaX</span>
+          </div>
+          <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px]">
             AI-powered dermatology for everyone
           </p>
         </motion.div>

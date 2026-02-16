@@ -56,7 +56,7 @@ export default function Layout({ children, currentPageName }) {
   }, [currentTheme]);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#171719] transition-colors duration-200">
+    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#1C1C1E] transition-colors duration-200">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
         
@@ -70,7 +70,7 @@ export default function Layout({ children, currentPageName }) {
       `}</style>
 
       {/* Bottom Tab Navigation - Mobile */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-[#27272A] shadow-[0_-2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_-2px_12px_rgba(0,0,0,0.5)] transition-colors duration-200">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-[#2C2C2E] shadow-[0_-2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_-2px_12px_rgba(0,0,0,0.3)] transition-colors duration-200">
         <div className="flex items-end justify-around px-6 pt-2 pb-4 relative">
           {navItems.map((item, index) => {
             const isActive = currentPageName === item.page;
@@ -108,14 +108,14 @@ export default function Layout({ children, currentPageName }) {
                 >
                   <Icon 
                     className={`w-6 h-6 transition-colors ${
-                      isActive ? 'text-[#0A7E8C] dark:text-[#1DA2B3]' : 'text-[#B0B3B8] dark:text-[#A1A1AA]'
+                      isActive ? 'text-[#0A7E8C] dark:text-[#1DA2B3]' : 'text-[#B0B3B8] dark:text-gray-500'
                     }`}
                     strokeWidth={2}
                     fill={isActive ? (currentTheme === 'dark' ? '#1DA2B3' : '#0A7E8C') : 'none'}
                     fillOpacity={isActive ? 0.1 : 0}
                   />
                   <span className={`text-[11px] font-medium mt-1 transition-colors ${
-                    isActive ? 'text-[#0A7E8C] dark:text-[#1DA2B3]' : 'text-[#B0B3B8] dark:text-[#A1A1AA]'
+                    isActive ? 'text-[#0A7E8C] dark:text-[#1DA2B3]' : 'text-[#B0B3B8] dark:text-gray-500'
                   }`}>
                     {item.name}
                   </span>

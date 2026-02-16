@@ -206,7 +206,7 @@ export default function Settings() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#171719]">
+    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#1A1A1A]">
       <div className="max-w-2xl mx-auto px-6 py-8">
         {/* Header */}
         <motion.div
@@ -217,9 +217,9 @@ export default function Settings() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] shadow-lg mb-4">
             <SettingsIcon className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-[28px] font-bold text-[#2C2C2E] dark:text-[#F5F5F5] mb-2">Settings</h1>
+          <h1 className="text-[28px] font-bold text-[#2C2C2E] dark:text-white mb-2">Settings</h1>
           {user && (
-            <p className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[15px]">
+            <p className="text-[#B0B3B8] dark:text-gray-400 text-[15px]">
               {user.full_name} • {user.email}
             </p>
           )}
@@ -230,9 +230,9 @@ export default function Settings() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-[#27272A] rounded-2xl p-6 mb-4 shadow-sm"
+          className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
         >
-          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-[#F5F5F5] mb-4">Appearance</h2>
+          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white mb-4">Appearance</h2>
           
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -243,8 +243,8 @@ export default function Settings() {
                   <Sun className="w-5 h-5 text-[#0A7E8C]" />
                 )}
                 <div>
-                  <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-[#E5E5E7]">Theme</p>
-                  <p className="text-[13px] text-[#B0B3B8] dark:text-[#A1A1AA]">Choose your preferred theme</p>
+                  <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">Theme</p>
+                  <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Choose your preferred theme</p>
                 </div>
               </div>
               <Select value={theme} onValueChange={handleThemeChange}>
@@ -266,16 +266,16 @@ export default function Settings() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white dark:bg-[#27272A] rounded-2xl p-6 mb-4 shadow-sm"
+          className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
         >
-          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-[#F5F5F5] mb-4">Language</h2>
+          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white mb-4">Language</h2>
           
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Globe className="w-5 h-5 text-[#0A7E8C]" />
               <div>
-                <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-[#E5E5E7]">App Language</p>
-                <p className="text-[13px] text-[#B0B3B8] dark:text-[#A1A1AA]">Select your preferred language</p>
+                <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">App Language</p>
+                <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Select your preferred language</p>
               </div>
             </div>
             <Select value={language} onValueChange={handleLanguageChange}>
@@ -298,16 +298,16 @@ export default function Settings() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white dark:bg-[#27272A] rounded-2xl p-6 mb-4 shadow-sm"
+          className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
         >
-          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-[#F5F5F5] mb-4">Offline Mode</h2>
+          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white mb-4">Offline Mode</h2>
           
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <WifiOff className="w-5 h-5 text-[#0A7E8C]" />
               <div>
-                <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-[#E5E5E7]">Enable Offline Mode</p>
-                <p className="text-[13px] text-[#B0B3B8] dark:text-[#A1A1AA]">View history and queue scans</p>
+                <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">Enable Offline Mode</p>
+                <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">View history and queue scans</p>
               </div>
             </div>
             <Switch checked={offlineMode} onCheckedChange={handleOfflineModeChange} />
@@ -319,9 +319,9 @@ export default function Settings() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 }}
-          className="bg-white dark:bg-[#27272A] rounded-2xl p-6 mb-4 shadow-sm"
+          className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
         >
-          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-[#F5F5F5] mb-4">Personal Information</h2>
+          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white mb-4">Personal Information</h2>
           
           {!isEditingProfile ? (
             <div className="space-y-3">
@@ -329,8 +329,8 @@ export default function Settings() {
                 <div className="flex items-center gap-3">
                   <UserIcon className="w-5 h-5 text-[#0A7E8C]" />
                   <div>
-                    <p className="text-[13px] text-[#B0B3B8] dark:text-[#A1A1AA]">Name</p>
-                    <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-[#E5E5E7]">
+                    <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Name</p>
+                    <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">
                       {user?.full_name || 'Not set'}
                     </p>
                   </div>
@@ -338,10 +338,10 @@ export default function Settings() {
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#0A7E8C] dark:text-[#4FD1C5]" />
+                  <Mail className="w-5 h-5 text-[#0A7E8C]" />
                   <div>
-                    <p className="text-[13px] text-[#B0B3B8] dark:text-[#A1A1AA]">Email</p>
-                    <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-[#E5E5E7]">
+                    <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Email</p>
+                    <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">
                       {user?.email || 'Not set'}
                     </p>
                   </div>
@@ -358,14 +358,14 @@ export default function Settings() {
           ) : (
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 dark:text-[#D4D4D8] mb-2">
+                <label className="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">
                   Full Name
                 </label>
                 <input
                   type="text"
                   value={profileData.full_name}
                   onChange={(e) => setProfileData({ ...profileData, full_name: e.target.value })}
-                  className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-[#3F3F46] bg-white dark:bg-[#27272A] text-slate-900 dark:text-[#E5E5E7]"
+                  className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-[#1A1A1A] text-slate-900 dark:text-white"
                   placeholder="Your name"
                 />
               </div>
@@ -393,9 +393,9 @@ export default function Settings() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-white dark:bg-[#27272A] rounded-2xl p-6 mb-4 shadow-sm"
+          className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
         >
-          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-[#F5F5F5] mb-4">Help & Support</h2>
+          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white mb-4">Help & Support</h2>
           
           <div className="space-y-3">
             <Button
@@ -414,10 +414,10 @@ export default function Settings() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.45 }}
-          className="bg-white dark:bg-[#27272A] rounded-2xl p-6 mb-4 shadow-sm"
+          className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-[#F5F5F5]">Family Profiles</h2>
+            <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white">Family Profiles</h2>
             <Dialog open={isAddingFamilyProfile} onOpenChange={setIsAddingFamilyProfile}>
               <DialogTrigger asChild>
                 <Button variant="outline" size="sm">
@@ -452,14 +452,14 @@ export default function Settings() {
                           className={`
                             flex flex-col items-center p-4 rounded-xl border-2 cursor-pointer transition-all
                             ${newFamilyProfile.profile_type === key 
-                              ? 'border-[#0A7E8C] dark:border-[#4FD1C5] bg-[#0A7E8C]/5 dark:bg-[#0A7E8C]/10' 
-                              : 'border-slate-200 dark:border-[#3F3F46] hover:border-slate-300 dark:hover:border-[#52525B]'}
+                              ? 'border-[#0A7E8C] bg-[#0A7E8C]/5' 
+                              : 'border-slate-200 dark:border-gray-700 hover:border-slate-300 dark:hover:border-gray-600'}
                           `}
                           onClick={() => setNewFamilyProfile({ ...newFamilyProfile, profile_type: key })}
                         >
                           <RadioGroupItem value={key} id={key} className="sr-only" />
-                          <config.icon className="w-6 h-6 mb-2 text-slate-600 dark:text-[#A1A1AA]" />
-                          <span className="text-sm font-medium dark:text-[#E5E5E7]">{config.label}</span>
+                          <config.icon className="w-6 h-6 mb-2 text-slate-600 dark:text-gray-400" />
+                          <span className="text-sm font-medium dark:text-white">{config.label}</span>
                         </div>
                       ))}
                     </RadioGroup>
@@ -474,11 +474,11 @@ export default function Settings() {
                     />
                   </div>
 
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#3F3F46]">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <Bell className="w-4 h-4 text-slate-600 dark:text-[#A1A1AA]" />
-                        <Label className="dark:text-[#E5E5E7]">Caregiver Notifications</Label>
+                        <Bell className="w-4 h-4 text-slate-600 dark:text-gray-400" />
+                        <Label>Caregiver Notifications</Label>
                       </div>
                       <Switch
                         checked={newFamilyProfile.caregiver_notifications}
@@ -514,7 +514,7 @@ export default function Settings() {
           </div>
 
           {familyProfiles.length === 0 ? (
-            <p className="text-sm text-[#B0B3B8] dark:text-[#A1A1AA]">
+            <p className="text-sm text-[#B0B3B8] dark:text-gray-400">
               No family profiles yet. Add profiles to track skin health for multiple family members.
             </p>
           ) : (
@@ -526,16 +526,16 @@ export default function Settings() {
                 return (
                   <div
                     key={profile.id}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#3F3F46] border border-slate-100 dark:border-[#52525B]"
+                    className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-gray-700"
                   >
                     <div className={`w-10 h-10 rounded-lg ${config.color} flex items-center justify-center`}>
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-[#2C2C2E] dark:text-[#E5E5E7]">
+                      <p className="text-sm font-medium text-[#2C2C2E] dark:text-white">
                         {profile.display_name}
                       </p>
-                      <p className="text-xs text-[#B0B3B8] dark:text-[#A1A1AA]">
+                      <p className="text-xs text-[#B0B3B8] dark:text-gray-400">
                         {config.label}
                         {profile.fitzpatrick_type && ` • Type ${profile.fitzpatrick_type}`}
                       </p>
@@ -560,9 +560,9 @@ export default function Settings() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="bg-white dark:bg-[#27272A] rounded-2xl p-6 mb-4 shadow-sm"
+          className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
         >
-          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-[#F5F5F5] mb-4">Legal</h2>
+          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white mb-4">Legal</h2>
           
           <div className="space-y-3">
             <Link to={createPageUrl('Privacy')}>
@@ -587,7 +587,7 @@ export default function Settings() {
         </motion.div>
 
         {/* App Version */}
-        <div className="text-center text-[13px] text-[#B0B3B8] dark:text-[#71717A] mt-8">
+        <div className="text-center text-[13px] text-[#B0B3B8] dark:text-gray-400 mt-8">
           AgasthyaX v1.0.0
         </div>
       </div>
