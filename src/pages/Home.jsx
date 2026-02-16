@@ -5,6 +5,7 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
+import Logo from '@/components/ui/logo';
 import { 
   Camera, 
   TrendingUp, 
@@ -100,15 +101,18 @@ export default function Home() {
     <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#171719] transition-colors duration-200">
       {/* Hero Header with Gradient */}
       <div className="relative bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] dark:from-[#096B78] dark:to-[#0A7E8C] pb-32 pt-12 px-6 overflow-hidden">
-        {/* Settings Button - Top Right */}
-        <Link to={createPageUrl('Settings')} className="absolute top-4 right-4 z-20">
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"
-          >
-            <SettingsIcon className="w-5 h-5 text-white" />
-          </motion.button>
-        </Link>
+        {/* Header with Logo and Settings */}
+        <div className="flex justify-between items-center mb-6 relative z-20">
+          <Logo size="small" showText={false} className="opacity-90" />
+          <Link to={createPageUrl('Settings')}>
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"
+            >
+              <SettingsIcon className="w-5 h-5 text-white" />
+            </motion.button>
+          </Link>
+        </div>
 
         {/* Decorative wave */}
         <div className="absolute bottom-0 left-0 right-0">
@@ -123,7 +127,7 @@ export default function Home() {
           className="relative z-10"
         >
           <h1 className="text-white text-[28px] font-bold mb-2">
-            Hi, {userName}, welcome to AgasthyaX
+            Hi, {userName}
           </h1>
           <p className="text-white/90 text-[15px] leading-[1.5]">
             {!userProfile?.display_name && !user?.full_name ? 
@@ -286,12 +290,7 @@ export default function Home() {
           transition={{ delay: 0.6 }}
           className="text-center pb-8"
         >
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] flex items-center justify-center">
-              <Shield className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-[#2C2C2E] dark:text-[#F5F5F5] text-[18px] font-bold">AgasthyaX</span>
-          </div>
+          <Logo size="small" className="justify-center mb-2" />
           <p className="text-[#B0B3B8] dark:text-[#A1A1AA] text-[13px]">
             AI-powered dermatology for everyone
           </p>
