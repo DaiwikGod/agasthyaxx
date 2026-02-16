@@ -21,7 +21,7 @@ import {
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import ImageUploader from '@/components/ui/ImageUploader';
-import SymptomQuestionnaire from '@/components/questionnaire/SymptomQuestionnaire';
+import UnifiedQuestionnaire from '@/components/questionnaire/UnifiedQuestionnaire';
 import ConditionCard from '@/components/analysis/ConditionCard';
 import FeatureAnalysis from '@/components/analysis/FeatureAnalysis';
 import RecommendationsList from '@/components/analysis/RecommendationsList';
@@ -44,11 +44,7 @@ export default function Analyze() {
   const [step, setStep] = useState('upload');
   const [imageUrl, setImageUrl] = useState(null);
   const [bodyLocation, setBodyLocation] = useState('');
-  const [fitzpatrickType, setFitzpatrickType] = useState(null);
-  const [questionnaireAnswers, setQuestionnaireAnswers] = useState(null);
-  const [medications, setMedications] = useState([]);
-  const [systemicSymptoms, setSystemicSymptoms] = useState([]);
-  const [timelineData, setTimelineData] = useState({});
+  const [questionnaireData, setQuestionnaireData] = useState(null);
   const [analysisResult, setAnalysisResult] = useState(null);
   const [activeResultTab, setActiveResultTab] = useState('overview');
 
@@ -60,26 +56,50 @@ export default function Analyze() {
     }
   });
 
-  useEffect(() => {
-    if (userProfile?.fitzpatrick_type) {
-      setFitzpatrickType(userProfile.fitzpatrick_type);
-    }
-    if (userProfile?.medications) {
-      setMedications(userProfile.medications);
-    }
-  }, [userProfile]);
-
   const analyzeMutation = useMutation({
     mutationFn: async () => {
+      const q = questionnaireData || {};
+      const symptomsText = Object.entries(q.symptoms || {})
+        .filter(([_, val]) => val)
+        .map(([key, _]) => key.replace('_', ' '))
+        .join(', ') || 'None reported';
+      
       const prompt = `You are an expert dermatology AI assistant trained on a diverse dataset spanning all Fitzpatrick skin types (I-VI). Analyze this skin image and provide a comprehensive assessment.
 
 PATIENT CONTEXT:
-- Fitzpatrick Skin Type: ${fitzpatrickType || 'Not specified'}
-- Body Location: ${bodyLocation || 'Not specified'}
-- Current Medications: ${medications.length > 0 ? medications.join(', ') : 'None reported'}
-- Systemic Symptoms: ${systemicSymptoms.length > 0 ? systemicSymptoms.join(', ') : 'None reported'}
-- Timeline: ${JSON.stringify(timelineData)}
-${questionnaireAnswers ? `- Questionnaire Responses: ${JSON.stringify(questionnaireAnswers)}` : ''}
+- Fitzpatrick Skin Type: ${q.fitzpatrick_type || 'Not specified'}
+- Body Location: ${q.body_location || 'Not specified'}
+- Duration: ${q.duration || 'Not specified'}
+- Onset: ${q.onset_description || 'Not specified'}
+- Severity Level: ${q.severity_level || 'moderate'}
+- Changes Over Time: ${q.changes_over_time || 'Not specified'}
+
+SYMPTOMS:
+- ${symptomsText}
+
+CURRENT MEDICATIONS:
+- ${q.current_medications || 'None reported'}
+
+PAST SKIN CONDITIONS:
+- ${q.past_skin_conditions?.join(', ') || 'None reported'}
+
+CHRONIC DISEASES:
+- ${q.chronic_diseases?.join(', ') || 'None reported'}
+
+FAMILY HISTORY:
+- Skin Cancer: ${q.family_history_skin_cancer ? 'Yes' : 'No'}
+- Other Skin Disease: ${q.family_history_skin_disease || 'None'}
+
+RECENT TRIGGERS/EXPOSURES:
+- New Products: ${q.new_products || 'None'}
+- New Medications: ${q.new_medications || 'None'}
+- Recent Illness/Infection: ${q.recent_illness || 'None'}
+- Sun Exposure: ${q.sun_exposure ? 'Yes' : 'No'}
+- Heat/Sweating: ${q.heat_sweating ? 'Yes' : 'No'}
+- Plant Contact: ${q.plant_contact ? 'Yes' : 'No'}
+- Animal Contact: ${q.animal_contact ? 'Yes' : 'No'}
+- Insect Bites: ${q.insect_contact ? 'Yes' : 'No'}
+- Additional Notes: ${q.trigger_notes || 'None'}
 
 ANALYSIS REQUIREMENTS:
 1. Identify top 3 most likely conditions with confidence levels
@@ -229,21 +249,12 @@ Return a JSON response:
   };
 
   const handleStartAnalysis = () => {
-    if (!imageUrl) return;
-    setStep('context');
-  };
-
-  const handleContextComplete = () => {
+    if (!imageUrl || !bodyLocation) return;
     setStep('questionnaire');
   };
 
-  const handleQuestionnaireComplete = (answers) => {
-    setQuestionnaireAnswers(answers);
-    setStep('analyzing');
-    analyzeMutation.mutate();
-  };
-
-  const handleSkipQuestionnaire = () => {
+  const handleQuestionnaireComplete = (data) => {
+    setQuestionnaireData(data);
     setStep('analyzing');
     analyzeMutation.mutate();
   };
@@ -251,19 +262,25 @@ Return a JSON response:
   const handleSaveAnalysis = async () => {
     const saved = await base44.entities.SkinAnalysis.create({
       image_url: imageUrl,
-      body_location: bodyLocation,
-      fitzpatrick_type: fitzpatrickType,
+      body_location: questionnaireData?.body_location || bodyLocation,
+      fitzpatrick_type: questionnaireData?.fitzpatrick_type,
       top_conditions: analysisResult.top_conditions,
       visible_features: analysisResult.visible_features,
       heatmap_regions: analysisResult.heatmap_regions,
       red_flags: analysisResult.red_flags,
       symptoms_to_monitor: analysisResult.symptoms_to_monitor,
       recommendations: analysisResult.recommendations,
-      severity_level: analysisResult.severity_level,
+      severity_level: questionnaireData?.severity_level || analysisResult.severity_level,
       medication_interactions: analysisResult.medication_interactions,
-      questionnaire_responses: questionnaireAnswers,
-      systemic_symptoms: systemicSymptoms,
-      timeline_data: timelineData
+      questionnaire_responses: questionnaireData,
+      systemic_symptoms: Object.entries(questionnaireData?.symptoms || {})
+        .filter(([_, val]) => val)
+        .map(([key, _]) => key.replace('_', ' ')),
+      timeline_data: {
+        duration: questionnaireData?.duration,
+        onset: questionnaireData?.onset_description,
+        changes: questionnaireData?.changes_over_time
+      }
     });
     return saved;
   };
@@ -272,9 +289,7 @@ Return a JSON response:
     setStep('upload');
     setImageUrl(null);
     setBodyLocation('');
-    setQuestionnaireAnswers(null);
-    setSystemicSymptoms([]);
-    setTimelineData({});
+    setQuestionnaireData(null);
     setAnalysisResult(null);
   };
 
@@ -373,59 +388,7 @@ Return a JSON response:
             </motion.div>
           )}
 
-          {/* Step 2: Context Collection */}
-          {step === 'context' && (
-            <motion.div
-              key="context"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
-            >
-              {/* Fitzpatrick Selector */}
-              <div className="bg-white rounded-2xl p-6 border border-slate-100">
-                <h2 className="text-lg font-semibold text-slate-800 mb-4">Your Skin Type</h2>
-                <FitzpatrickSelector value={fitzpatrickType} onChange={setFitzpatrickType} />
-              </div>
-
-              {/* Medication Check */}
-              <MedicationCheck 
-                medications={medications} 
-                onMedicationsChange={setMedications}
-              />
-
-              {/* Systemic Symptoms */}
-              <SystemicSymptomChecker
-                selectedSymptoms={systemicSymptoms}
-                onChange={setSystemicSymptoms}
-              />
-
-              {/* Timeline Mapper */}
-              <TimelineMapper
-                timelineData={timelineData}
-                onChange={setTimelineData}
-              />
-
-              <div className="flex gap-3">
-                <Button
-                  variant="outline"
-                  onClick={() => setStep('upload')}
-                  className="flex-1"
-                >
-                  Back
-                </Button>
-                <Button
-                  onClick={handleContextComplete}
-                  className="flex-1 bg-teal-600 hover:bg-teal-700"
-                >
-                  Continue to Questionnaire
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
-            </motion.div>
-          )}
-
-          {/* Step 3: Questionnaire */}
+          {/* Step 2: Questionnaire */}
           {step === 'questionnaire' && (
             <motion.div
               key="questionnaire"
@@ -433,14 +396,15 @@ Return a JSON response:
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
             >
-              <SymptomQuestionnaire
+              <UnifiedQuestionnaire
+                bodyLocation={bodyLocation}
                 onComplete={handleQuestionnaireComplete}
-                onSkip={handleSkipQuestionnaire}
+                onBack={() => setStep('upload')}
               />
             </motion.div>
           )}
 
-          {/* Step 4: Analyzing */}
+          {/* Step 3: Analyzing */}
           {step === 'analyzing' && (
             <motion.div
               key="analyzing"
@@ -464,7 +428,7 @@ Return a JSON response:
             </motion.div>
           )}
 
-          {/* Step 5: Results */}
+          {/* Step 4: Results */}
           {step === 'results' && analysisResult && (
             <motion.div
               key="results"
@@ -554,6 +518,8 @@ Return a JSON response:
                   <ShareableReport 
                     analysis={analysisResult}
                     profile={userProfile}
+                    questionnaireData={questionnaireData}
+                    imageUrl={imageUrl}
                   />
                 </TabsContent>
               </Tabs>
