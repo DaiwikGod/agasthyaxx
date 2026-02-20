@@ -82,13 +82,48 @@ export default function Progress() {
     ...Object.keys(conditionGroups)
   ])];
 
+  // Calculate statistics for a condition
+  const getConditionStats = (entries) => {
+    if (entries.length === 0) return null;
+    
+    const severities = entries.map(e => e.severity_rating);
+    const avgSeverity = (severities.reduce((sum, s) => sum + s, 0) / severities.length).toFixed(1);
+    
+    let trend = 'stable';
+    let trendPercent = 0;
+    if (entries.length >= 2) {
+      const latest = entries[0].severity_rating;
+      const oldest = entries[entries.length - 1].severity_rating;
+      const diff = oldest - latest; // Positive if improving (severity going down)
+      trendPercent = oldest !== 0 ? Math.abs((diff / oldest) * 100).toFixed(0) : 0;
+      
+      if (diff > 1) trend = 'improving';
+      else if (diff < -1) trend = 'worsening';
+    }
+    
+    return {
+      count: entries.length,
+      avgSeverity,
+      latest: entries[0].severity_rating,
+      trend,
+      trendPercent
+    };
+  };
+
   const getTrendIcon = (entries) => {
     if (entries.length < 2) return <Minus className="w-4 h-4 text-slate-400" />;
-    const latest = entries[0].severity_rating;
-    const previous = entries[1].severity_rating;
-    if (latest < previous) return <ArrowDown className="w-4 h-4 text-emerald-500" />;
-    if (latest > previous) return <ArrowUp className="w-4 h-4 text-red-500" />;
+    const stats = getConditionStats(entries);
+    if (stats.trend === 'improving') return <ArrowDown className="w-4 h-4 text-emerald-500" />;
+    if (stats.trend === 'worsening') return <ArrowUp className="w-4 h-4 text-red-500" />;
     return <Minus className="w-4 h-4 text-slate-400" />;
+  };
+
+  const getTrendLabel = (entries) => {
+    if (entries.length < 2) return 'Stable';
+    const stats = getConditionStats(entries);
+    if (stats.trend === 'improving') return `Improving ${stats.trendPercent}%`;
+    if (stats.trend === 'worsening') return `Worsening ${stats.trendPercent}%`;
+    return 'Stable';
   };
 
   const handleAddEntry = () => {
@@ -212,13 +247,13 @@ export default function Progress() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center py-20 bg-white rounded-2xl border border-slate-100"
+            className="text-center py-20 bg-white dark:bg-[#2C2C2E] rounded-2xl border border-slate-100 dark:border-[#3F3F46] transition-colors duration-200"
           >
-            <div className="w-20 h-20 rounded-full bg-violet-100 flex items-center justify-center mx-auto mb-4">
-              <ImageIcon className="w-10 h-10 text-violet-400" />
+            <div className="w-20 h-20 rounded-full bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center mx-auto mb-4">
+              <ImageIcon className="w-10 h-10 text-violet-400 dark:text-violet-300" />
             </div>
-            <h3 className="text-lg font-semibold text-slate-800 mb-2">No Progress Entries Yet</h3>
-            <p className="text-slate-600 mb-6 max-w-sm mx-auto">
+            <h3 className="text-lg font-semibold text-slate-800 dark:text-white mb-2">No Progress Entries Yet</h3>
+            <p className="text-slate-600 dark:text-gray-400 mb-6 max-w-sm mx-auto">
               Start tracking your skin conditions by logging your first progress photo.
             </p>
             <Button 
@@ -240,11 +275,11 @@ export default function Progress() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl border border-slate-100 overflow-hidden"
+                className="bg-white dark:bg-[#2C2C2E] rounded-2xl border border-slate-100 dark:border-[#3F3F46] overflow-hidden transition-colors duration-200"
               >
                 {/* Condition Header */}
                 <div 
-                  className="p-5 border-b border-slate-100 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors"
+                  className="p-5 border-b border-slate-100 dark:border-[#3F3F46] flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-[#3F3F46] transition-colors"
                   onClick={() => setSelectedCondition(selectedCondition === conditionName ? null : conditionName)}
                 >
                   <div className="flex items-center gap-4">
@@ -252,18 +287,42 @@ export default function Progress() {
                       <TrendingUp className="w-6 h-6 text-violet-600" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-800">{conditionName}</h3>
+                      <h3 className="font-semibold text-slate-800 dark:text-white">{conditionName}</h3>
                       <div className="flex items-center gap-3 mt-1">
-                        <span className="text-sm text-slate-500">
+                        <span className="text-sm text-slate-500 dark:text-gray-400">
                           {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
                         </span>
                         <div className="flex items-center gap-1 text-sm">
                           {getTrendIcon(entries)}
-                          <span className="text-slate-600">
-                            Current: {entries[0]?.severity_rating}/10
+                          <span className="text-slate-600 dark:text-gray-300">
+                            Latest: {entries[0]?.severity_rating}/10
                           </span>
                         </div>
+                        {(() => {
+                          const stats = getConditionStats(entries);
+                          return stats && (
+                            <span className="text-sm text-slate-600 dark:text-gray-300">
+                              • Avg: {stats.avgSeverity}/10
+                            </span>
+                          );
+                        })()}
                       </div>
+                      {entries.length >= 2 && (
+                        <div className="mt-2">
+                          <Badge 
+                            variant="outline" 
+                            className={`text-xs ${
+                              getConditionStats(entries).trend === 'improving' 
+                                ? 'border-emerald-300 text-emerald-700 bg-emerald-50' 
+                                : getConditionStats(entries).trend === 'worsening'
+                                ? 'border-red-300 text-red-700 bg-red-50'
+                                : 'border-slate-300 text-slate-600 bg-slate-50'
+                            }`}
+                          >
+                            {getTrendLabel(entries)}
+                          </Badge>
+                        </div>
+                      )}
                     </div>
                   </div>
                   <ChevronRight className={`w-5 h-5 text-slate-400 transition-transform ${selectedCondition === conditionName ? 'rotate-90' : ''}`} />
@@ -337,12 +396,12 @@ export default function Progress() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-8"
           >
-            <h2 className="text-xl font-semibold text-slate-800 mb-4">Recent Analyses</h2>
+            <h2 className="text-xl font-semibold text-slate-800 dark:text-white mb-4">Recent Analyses</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {analyses.slice(0, 4).map((analysis) => (
                 <div 
                   key={analysis.id}
-                  className="bg-white rounded-xl border border-slate-100 p-4 flex gap-4"
+                  className="bg-white dark:bg-[#2C2C2E] rounded-xl border border-slate-100 dark:border-[#3F3F46] p-4 flex gap-4 transition-colors duration-200"
                 >
                   <img 
                     src={analysis.image_url} 
@@ -350,10 +409,10 @@ export default function Progress() {
                     className="w-16 h-16 rounded-lg object-cover"
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-slate-800 truncate">
+                    <p className="font-medium text-slate-800 dark:text-white truncate">
                       {analysis.top_conditions?.[0]?.name || 'Analysis'}
                     </p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-slate-500 dark:text-gray-400">
                       {format(new Date(analysis.created_date), 'MMM d, yyyy')}
                     </p>
                     <Button
