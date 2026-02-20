@@ -1,3 +1,5 @@
+import React from 'react';
+
 // Centralized translations for the app
 export const translations = {
   en: {
