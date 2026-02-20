@@ -86,6 +86,18 @@ export default function Home() {
     queryFn: () => base44.entities.SkinAnalysis.list('-created_date', 5)
   });
 
+  const deleteAllMutation = useMutation({
+    mutationFn: async () => {
+      const user = await base44.auth.me();
+      const allScans = await base44.entities.SkinAnalysis.filter({ created_by: user.email });
+      await Promise.all(allScans.map(scan => base44.entities.SkinAnalysis.delete(scan.id)));
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(['recent-scans']);
+      setShowDeleteDialog(false);
+    }
+  });
+
   useEffect(() => {
     // First try to get name from UserProfile (Settings), then fall back to User auth
     if (userProfile?.display_name) {
@@ -188,14 +200,44 @@ export default function Home() {
         >
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-[#2C2C2E] dark:text-white text-[22px] font-bold">{t('home_recent_activity')}</h2>
-            {recentScans.length > 0 && (
-              <Link to={createPageUrl('Progress')}>
-                <Button variant="ghost" size="sm" className="text-[#0A7E8C] text-[13px] font-medium">
-                  View All
-                  <ChevronRight className="w-4 h-4 ml-1" />
-                </Button>
-              </Link>
-            )}
+            <div className="flex items-center gap-2">
+              {recentScans.length > 0 && (
+                <>
+                  <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+                    <AlertDialogTrigger asChild>
+                      <Button variant="ghost" size="sm" className="text-[#E8735A] hover:text-[#D96651] hover:bg-[#E8735A]/10 text-[13px] font-medium">
+                        <Trash2 className="w-4 h-4 mr-1" />
+                        Clear All
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent className="bg-white dark:bg-[#2C2C2E] border-slate-200 dark:border-[#3F3F46]">
+                      <AlertDialogHeader>
+                        <AlertDialogTitle className="text-[#2C2C2E] dark:text-white">Delete all recent activity?</AlertDialogTitle>
+                        <AlertDialogDescription className="text-[#B0B3B8] dark:text-gray-400">
+                          This will permanently delete all your scan history and results. This action cannot be undone.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel className="dark:bg-[#3F3F46] dark:text-white dark:hover:bg-[#4F4F56]">Cancel</AlertDialogCancel>
+                        <AlertDialogAction 
+                          onClick={() => deleteAllMutation.mutate()}
+                          disabled={deleteAllMutation.isPending}
+                          className="bg-[#E8735A] hover:bg-[#D96651] text-white"
+                        >
+                          {deleteAllMutation.isPending ? 'Deleting...' : 'Delete All'}
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                  <Link to={createPageUrl('Progress')}>
+                    <Button variant="ghost" size="sm" className="text-[#0A7E8C] text-[13px] font-medium">
+                      View All
+                      <ChevronRight className="w-4 h-4 ml-1" />
+                    </Button>
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
 
           {recentScans.length === 0 ? (
