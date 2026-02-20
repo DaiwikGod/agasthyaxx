@@ -14,6 +14,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { 
   TrendingUp, 
   Plus, 
@@ -23,7 +34,8 @@ import {
   ArrowUp,
   ArrowDown,
   Minus,
-  Loader2
+  Loader2,
+  Trash2
 } from 'lucide-react';
 import { format } from 'date-fns';
 import ImageUploader from '@/components/ui/ImageUploader';
@@ -65,6 +77,13 @@ export default function Progress() {
         symptoms_present: [],
         treatments_applied: []
       });
+    }
+  });
+
+  const deleteEntryMutation = useMutation({
+    mutationFn: (entryId) => base44.entities.ProgressEntry.delete(entryId),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['progress-entries']);
     }
   });
 
@@ -358,24 +377,52 @@ export default function Progress() {
                                 />
                                 <div className="flex-1">
                                   <div className="flex items-center gap-2 mb-1">
-                                    <Calendar className="w-4 h-4 text-slate-400" />
-                                    <span className="text-sm text-slate-600">
+                                    <Calendar className="w-4 h-4 text-slate-400 dark:text-gray-500" />
+                                    <span className="text-sm text-slate-600 dark:text-gray-300">
                                       {format(new Date(entry.created_date), 'MMM d, yyyy')}
                                     </span>
                                   </div>
                                   <div className="flex items-center gap-2 mb-2">
                                     <Badge variant="outline" className={`
-                                      ${entry.severity_rating <= 3 ? 'border-emerald-300 text-emerald-700 bg-emerald-50' : ''}
-                                      ${entry.severity_rating > 3 && entry.severity_rating <= 6 ? 'border-amber-300 text-amber-700 bg-amber-50' : ''}
-                                      ${entry.severity_rating > 6 ? 'border-red-300 text-red-700 bg-red-50' : ''}
+                                      ${entry.severity_rating <= 3 ? 'border-emerald-300 text-emerald-700 bg-emerald-50 dark:bg-emerald-900/30 dark:text-emerald-300' : ''}
+                                      ${entry.severity_rating > 3 && entry.severity_rating <= 6 ? 'border-amber-300 text-amber-700 bg-amber-50 dark:bg-amber-900/30 dark:text-amber-300' : ''}
+                                      ${entry.severity_rating > 6 ? 'border-red-300 text-red-700 bg-red-50 dark:bg-red-900/30 dark:text-red-300' : ''}
                                     `}>
                                       Severity: {entry.severity_rating}/10
                                     </Badge>
                                   </div>
                                   {entry.notes && (
-                                    <p className="text-sm text-slate-600">{entry.notes}</p>
+                                    <p className="text-sm text-slate-600 dark:text-gray-300">{entry.notes}</p>
                                   )}
                                 </div>
+                                <AlertDialog>
+                                  <AlertDialogTrigger asChild>
+                                    <Button 
+                                      variant="ghost" 
+                                      size="icon"
+                                      className="h-8 w-8 text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+                                    >
+                                      <Trash2 className="w-4 h-4" />
+                                    </Button>
+                                  </AlertDialogTrigger>
+                                  <AlertDialogContent className="bg-white dark:bg-[#2C2C2E] border-slate-200 dark:border-[#3F3F46]">
+                                    <AlertDialogHeader>
+                                      <AlertDialogTitle className="text-slate-900 dark:text-white">Delete this entry?</AlertDialogTitle>
+                                      <AlertDialogDescription className="text-slate-600 dark:text-gray-400">
+                                        This will permanently delete this progress entry. This action cannot be undone.
+                                      </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                      <AlertDialogCancel className="dark:bg-[#3F3F46] dark:text-white dark:hover:bg-[#4F4F56]">Cancel</AlertDialogCancel>
+                                      <AlertDialogAction 
+                                        onClick={() => deleteEntryMutation.mutate(entry.id)}
+                                        className="bg-red-600 hover:bg-red-700 text-white"
+                                      >
+                                        Delete
+                                      </AlertDialogAction>
+                                    </AlertDialogFooter>
+                                  </AlertDialogContent>
+                                </AlertDialog>
                               </div>
                             </div>
                           </div>
