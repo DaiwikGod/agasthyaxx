@@ -203,14 +203,14 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-[#0A7E8C]/10 flex items-center justify-center mx-auto mb-4">
                 <Camera className="w-8 h-8 text-[#0A7E8C]" />
               </div>
-              <h3 className="text-[#2C2C2E] dark:text-white text-[18px] font-semibold mb-2">No scans yet</h3>
+              <h3 className="text-[#2C2C2E] dark:text-white text-[18px] font-semibold mb-2">{t('home_no_scans')}</h3>
               <p className="text-[#B0B3B8] dark:text-gray-400 text-[15px] mb-6 leading-[1.5]">
-                Start your skin health journey with your first AI analysis
+                {t('home_no_scans_desc')}
               </p>
               <Link to={createPageUrl('Analyze')}>
                 <Button className="bg-[#0A7E8C] hover:bg-[#096B78] text-white rounded-xl h-12 px-6">
                   <Camera className="w-5 h-5 mr-2" />
-                  Take Your First Scan
+                  {t('home_get_started')}
                 </Button>
               </Link>
             </div>
