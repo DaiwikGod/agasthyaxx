@@ -47,34 +47,34 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
-import Education from './pages/Education';
-import Presentation from './pages/Presentation';
-import Privacy from './pages/Privacy';
-import Profiles from './pages/Profiles';
-import Terms from './pages/Terms';
-import Transparency from './pages/Transparency';
 import Analyze from './pages/Analyze';
 import Chat from './pages/Chat';
 import Database from './pages/Database';
+import Education from './pages/Education';
 import Home from './pages/Home';
+import Presentation from './pages/Presentation';
+import Privacy from './pages/Privacy';
+import Profiles from './pages/Profiles';
 import Progress from './pages/Progress';
 import Settings from './pages/Settings';
+import Terms from './pages/Terms';
+import Transparency from './pages/Transparency';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "Education": Education,
-    "Presentation": Presentation,
-    "Privacy": Privacy,
-    "Profiles": Profiles,
-    "Terms": Terms,
-    "Transparency": Transparency,
     "Analyze": Analyze,
     "Chat": Chat,
     "Database": Database,
+    "Education": Education,
     "Home": Home,
+    "Presentation": Presentation,
+    "Privacy": Privacy,
+    "Profiles": Profiles,
     "Progress": Progress,
     "Settings": Settings,
+    "Terms": Terms,
+    "Transparency": Transparency,
 }
 
 export const pagesConfig = {
