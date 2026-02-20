@@ -596,61 +596,61 @@ export default function Database() {
                 <div className="p-6 space-y-6">
                   <p className="text-slate-600 dark:text-gray-300">{selectedCondition.description}</p>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800">
-                      <div className="flex items-center gap-2 mb-3">
-                        <AlertCircle className="w-5 h-5 text-red-600" />
-                        <h3 className="font-semibold text-slate-800 dark:text-white">Symptoms</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <div className="p-3 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800">
+                      <div className="flex items-center gap-2 mb-2">
+                        <AlertCircle className="w-4 h-4 text-red-600" />
+                        <h3 className="font-semibold text-sm text-slate-800 dark:text-white">Symptoms</h3>
                       </div>
-                      <ul className="space-y-1">
+                      <ul className="space-y-0.5">
                         {selectedCondition.symptoms.map((s, i) => (
-                          <li key={i} className="text-sm text-slate-600 dark:text-gray-300 flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-2 shrink-0" />
+                          <li key={i} className="text-xs text-slate-600 dark:text-gray-300 flex items-start gap-1.5">
+                            <span className="w-1 h-1 rounded-full bg-red-400 mt-1.5 shrink-0" />
                             {s}
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800">
-                      <div className="flex items-center gap-2 mb-3">
-                        <ExternalLink className="w-5 h-5 text-blue-600" />
-                        <h3 className="font-semibold text-slate-800">Causes</h3>
+                    <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800">
+                      <div className="flex items-center gap-2 mb-2">
+                        <ExternalLink className="w-4 h-4 text-blue-600" />
+                        <h3 className="font-semibold text-sm text-slate-800 dark:text-white">Causes</h3>
                       </div>
-                      <ul className="space-y-1">
+                      <ul className="space-y-0.5">
                         {selectedCondition.causes.map((c, i) => (
-                          <li key={i} className="text-sm text-slate-600 dark:text-gray-300 flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0" />
+                          <li key={i} className="text-xs text-slate-600 dark:text-gray-300 flex items-start gap-1.5">
+                            <span className="w-1 h-1 rounded-full bg-blue-400 mt-1.5 shrink-0" />
                             {c}
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800">
-                      <div className="flex items-center gap-2 mb-3">
-                        <Shield className="w-5 h-5 text-emerald-600" />
-                        <h3 className="font-semibold text-slate-800">Prevention</h3>
+                    <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Shield className="w-4 h-4 text-emerald-600" />
+                        <h3 className="font-semibold text-sm text-slate-800 dark:text-white">Prevention</h3>
                       </div>
-                      <ul className="space-y-1">
+                      <ul className="space-y-0.5">
                         {selectedCondition.prevention.map((p, i) => (
-                          <li key={i} className="text-sm text-slate-600 dark:text-gray-300 flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
+                          <li key={i} className="text-xs text-slate-600 dark:text-gray-300 flex items-start gap-1.5">
+                            <span className="w-1 h-1 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
                             {p}
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800">
-                      <div className="flex items-center gap-2 mb-3">
-                        <Pill className="w-5 h-5 text-purple-600" />
-                        <h3 className="font-semibold text-slate-800">Treatment</h3>
+                    <div className="p-3 rounded-xl bg-purple-50 dark:bg-purple-900/20 border border-purple-100 dark:border-purple-800">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Pill className="w-4 h-4 text-purple-600" />
+                        <h3 className="font-semibold text-sm text-slate-800 dark:text-white">Treatment</h3>
                       </div>
-                      <ul className="space-y-1">
+                      <ul className="space-y-0.5">
                         {selectedCondition.treatment.map((t, i) => (
-                          <li key={i} className="text-sm text-slate-600 dark:text-gray-300 flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 shrink-0" />
+                          <li key={i} className="text-xs text-slate-600 dark:text-gray-300 flex items-start gap-1.5">
+                            <span className="w-1 h-1 rounded-full bg-purple-400 mt-1.5 shrink-0" />
                             {t}
                           </li>
                         ))}
