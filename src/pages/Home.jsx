@@ -21,26 +21,29 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 
-const quickActions = [
-  {
-    title: 'New Scan',
-    icon: Camera,
-    link: 'Analyze',
-    gradient: 'from-[#0A7E8C] to-[#1DA2B3]'
-  },
-  {
-    title: 'Track Progress',
-    icon: TrendingUp,
-    link: 'Progress',
-    gradient: 'from-[#6DBB8A] to-[#5AA878]'
-  }
-];
+
 
 const learnCards = [];
 
 export default function Home() {
   const { t } = useTranslation();
   const [userName, setUserName] = useState('there');
+  
+  const quickActions = [
+    {
+      title: t('home_new_scan'),
+      icon: Camera,
+      link: 'Analyze',
+      gradient: 'from-[#0A7E8C] to-[#1DA2B3]'
+    },
+    {
+      title: t('home_track_progress'),
+      icon: TrendingUp,
+      link: 'Progress',
+      gradient: 'from-[#6DBB8A] to-[#5AA878]'
+    }
+  ];
+  
   const importantTips = [
     "Your skin renews itself every 28 days. Stay consistent with your skincare routine!",
     "Apply sunscreen daily, even on cloudy days. UV rays can penetrate clouds and cause skin damage.",
@@ -125,7 +128,7 @@ export default function Home() {
           className="relative z-10"
         >
           <h1 className="text-white text-[28px] font-bold mb-2">
-            Hi, {userName}, welcome to AgasthyaX
+            {userName !== 'there' ? `${t('home_greeting')}, ${userName}, ${t('home_welcome')}` : t('home_greeting_default')}
           </h1>
           <p className="text-white/90 text-[15px] leading-[1.5]">
             {!userProfile?.display_name && !user?.full_name ? 
@@ -184,7 +187,7 @@ export default function Home() {
           className="mb-8"
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[#2C2C2E] dark:text-white text-[22px] font-bold">Recent Activity</h2>
+            <h2 className="text-[#2C2C2E] dark:text-white text-[22px] font-bold">{t('home_recent_activity')}</h2>
             {recentScans.length > 0 && (
               <Link to={createPageUrl('Progress')}>
                 <Button variant="ghost" size="sm" className="text-[#0A7E8C] text-[13px] font-medium">
