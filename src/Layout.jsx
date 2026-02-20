@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from '@/components/i18n/translations';
 import { 
   Home, 
   Camera, 
@@ -29,16 +30,17 @@ const applyTheme = (theme) => {
   }
 };
 
-const navItems = [
-  { name: 'Home', icon: Home, page: 'Home' },
-  { name: 'Scan', icon: Camera, page: 'Analyze', isCenter: true },
-  { name: 'History', icon: Clock, page: 'Progress' },
-  { name: 'Encyclopedia', icon: BookOpen, page: 'Database' },
-  { name: 'AI Chat', icon: MessageCircle, page: 'Chat' },
-];
-
 export default function Layout({ children, currentPageName }) {
   const [currentTheme, setCurrentTheme] = useState(getInitialTheme());
+  const { t } = useTranslation();
+  
+  const navItems = [
+    { name: t('nav_home'), icon: Home, page: 'Home' },
+    { name: t('nav_scan'), icon: Camera, page: 'Analyze', isCenter: true },
+    { name: t('nav_history'), icon: Clock, page: 'Progress' },
+    { name: t('nav_encyclopedia'), icon: BookOpen, page: 'Database' },
+    { name: t('nav_ai_chat'), icon: MessageCircle, page: 'Chat' },
+  ];
 
   // Apply theme on mount and when it changes
   useEffect(() => {
