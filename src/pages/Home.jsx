@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from '@/components/i18n/translations';
 import { Button } from '@/components/ui/button';
 import { 
   Camera, 
@@ -38,6 +39,7 @@ const quickActions = [
 const learnCards = [];
 
 export default function Home() {
+  const { t } = useTranslation();
   const [userName, setUserName] = useState('there');
   const importantTips = [
     "Your skin renews itself every 28 days. Stay consistent with your skincare routine!",
