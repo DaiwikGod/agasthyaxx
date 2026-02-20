@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useTranslation, setLanguage as setAppLanguage } from '@/components/i18n/translations';
 import { 
   Settings as SettingsIcon,
   Moon,
@@ -39,20 +40,12 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import FitzpatrickSelector from '@/components/onboarding/FitzpatrickSelector';
+import { toast } from 'sonner';
 
 const languages = [
   { code: 'en', name: 'English', nativeName: 'English' },
   { code: 'es', name: 'Spanish', nativeName: 'Español' },
-  { code: 'fr', name: 'French', nativeName: 'Français' },
-  { code: 'de', name: 'German', nativeName: 'Deutsch' },
-  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' },
-  { code: 'ar', name: 'Arabic', nativeName: 'العربية' },
-  { code: 'zh', name: 'Chinese (Simplified)', nativeName: '简体中文' },
-  { code: 'pt', name: 'Portuguese', nativeName: 'Português' },
-  { code: 'ja', name: 'Japanese', nativeName: '日本語' },
-  { code: 'ko', name: 'Korean', nativeName: '한국어' },
-  { code: 'ru', name: 'Russian', nativeName: 'Русский' },
-  { code: 'it', name: 'Italian', nativeName: 'Italiano' }
+  { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी' }
 ];
 
 const profileTypeConfig = {
@@ -62,9 +55,10 @@ const profileTypeConfig = {
 };
 
 export default function Settings() {
+  const { t, currentLanguage } = useTranslation();
   const queryClient = useQueryClient();
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'system');
-  const [language, setLanguage] = useState(localStorage.getItem('language') || 'en');
+  const [language, setLanguage] = useState(localStorage.getItem('appLanguage') || 'en');
   const [offlineMode, setOfflineMode] = useState(localStorage.getItem('offlineMode') === 'true');
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [profileData, setProfileData] = useState({
