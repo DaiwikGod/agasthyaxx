@@ -267,18 +267,18 @@ export default function Home() {
           <Link to={createPageUrl('Transparency')}>
             <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] transition-colors duration-200">
               <Brain className="w-10 h-10 text-[#0A7E8C] dark:text-[#1DA2B3] mb-3" strokeWidth={2} />
-              <h3 className="text-[#2C2C2E] dark:text-white text-[15px] font-semibold mb-1">AI Transparency</h3>
+              <h3 className="text-[#2C2C2E] dark:text-white text-[15px] font-semibold mb-1">{t('home_ai_transparency')}</h3>
               <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px] leading-[1.5]">
-                See how our model works
+                {t('home_ai_transparency_desc')}
               </p>
             </div>
           </Link>
           <Link to={createPageUrl('Database')}>
             <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] transition-colors duration-200">
               <BookOpen className="w-10 h-10 text-[#0A7E8C] dark:text-[#1DA2B3] mb-3" strokeWidth={2} />
-              <h3 className="text-[#2C2C2E] dark:text-white text-[15px] font-semibold mb-1">500+ Conditions</h3>
+              <h3 className="text-[#2C2C2E] dark:text-white text-[15px] font-semibold mb-1">{t('home_condition_encyclopedia')}</h3>
               <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px] leading-[1.5]">
-                Browse our encyclopedia
+                {t('home_condition_encyclopedia_desc')}
               </p>
             </div>
           </Link>
@@ -298,7 +298,7 @@ export default function Home() {
             <span className="text-[#2C2C2E] dark:text-white text-[18px] font-bold">AgasthyaX</span>
           </div>
           <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px]">
-            AI-powered dermatology for everyone
+            {t('home_tagline')}
           </p>
         </motion.div>
       </div>
