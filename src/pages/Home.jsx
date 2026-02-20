@@ -5,6 +5,7 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from '@/components/i18n/translations';
 import { 
   Camera, 
   TrendingUp, 
@@ -25,19 +26,18 @@ const quickActions = [
     title: 'New Scan',
     icon: Camera,
     link: 'Analyze',
-    gradient: 'from-[#0A7E8C] to-[#1DA2B3]'
+    gradient: 'from-[#2A9D8F] to-[#34A883]'
   },
   {
     title: 'Track Progress',
     icon: TrendingUp,
     link: 'Progress',
-    gradient: 'from-[#6DBB8A] to-[#5AA878]'
+    gradient: 'from-[#34A883] to-[#2A9D8F]'
   }
 ];
 
-const learnCards = [];
-
 export default function Home() {
+  const { t } = useTranslation();
   const [userName, setUserName] = useState('there');
   const importantTips = [
     "Your skin renews itself every 28 days. Stay consistent with your skincare routine!",
@@ -76,13 +76,13 @@ export default function Home() {
     }
   });
 
+  // Fix: Fetch 10 most recent scans, ordered correctly
   const { data: recentScans = [] } = useQuery({
     queryKey: ['recent-scans'],
-    queryFn: () => base44.entities.SkinAnalysis.list('-created_date', 5)
+    queryFn: () => base44.entities.SkinAnalysis.list('-created_date', 10)
   });
 
   useEffect(() => {
-    // First try to get name from UserProfile (Settings), then fall back to User auth
     if (userProfile?.display_name) {
       const firstName = userProfile.display_name.split(' ')[0];
       setUserName(firstName);
@@ -94,208 +94,147 @@ export default function Home() {
     }
   }, [user, userProfile]);
 
-
-
   return (
-    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#1C1C1E] transition-colors duration-200">
-      {/* Hero Header with Gradient */}
-      <div className="relative bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] dark:from-[#096B78] dark:to-[#0A7E8C] pb-32 pt-12 px-6 overflow-hidden">
-        {/* Settings Button - Top Right */}
-        <Link to={createPageUrl('Settings')} className="absolute top-4 right-4 z-20">
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-colors"
-          >
-            <SettingsIcon className="w-5 h-5 text-white" />
-          </motion.button>
-        </Link>
-
-        {/* Decorative wave */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-            <path d="M0,64 C240,96 480,96 720,64 C960,32 1200,32 1440,64 L1440,120 L0,120 Z" fill="#FAF7F2"/>
-          </svg>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative z-10"
-        >
-          <h1 className="text-white text-[28px] font-bold mb-2">
-            Hi, {userName}, welcome to AgasthyaX
-          </h1>
-          <p className="text-white/90 text-[15px] leading-[1.5]">
-            {!userProfile?.display_name && !user?.full_name ? 
-              'Complete your profile in Settings to get started' : 
-              'How\'s your skin today?'}
-          </p>
-
-          {/* Daily Tip Card */}
-          <div className="mt-6 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
-                <Droplet className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <p className="text-white/70 text-[13px] font-medium mb-1">Important Tips</p>
-                <p className="text-white text-[15px] leading-[1.5]">{skinTip}</p>
-              </div>
+    <div className="min-h-screen bg-background dark:bg-background transition-colors duration-200">
+      <div className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-background dark:from-primary/5 dark:via-background dark:to-background">
+        <div className="max-w-4xl mx-auto px-4 pt-8 pb-6">
+          <div className="flex justify-between items-start mb-6">
+            <div>
+              <h1 className="text-3xl font-bold text-foreground dark:text-foreground mb-2">
+                {userName !== 'there' 
+                  ? t('home.greeting', { name: userName })
+                  : t('home.greetingDefault')
+                }
+              </h1>
+              {userName === 'there' && (
+                <Link to={createPageUrl('Settings')}>
+                  <Button 
+                    size="sm" 
+                    variant="ghost"
+                    className="text-muted-foreground hover:text-primary dark:hover:text-primary"
+                  >
+                    {t('home.completeProfile')} →
+                  </Button>
+                </Link>
+              )}
             </div>
+            <Link to={createPageUrl('Settings')}>
+              <Button size="icon" variant="ghost" className="rounded-full">
+                <SettingsIcon className="w-5 h-5" />
+              </Button>
+            </Link>
           </div>
 
-
-        </motion.div>
+          <div className="bg-gradient-to-r from-amber-50 to-yellow-50 dark:from-amber-950/20 dark:to-yellow-950/20 border border-amber-200 dark:border-amber-800/50 rounded-2xl p-5 mb-8">
+            <div className="flex items-center gap-3 mb-2">
+              <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+              <h2 className="text-xl font-semibold text-foreground dark:text-foreground">{t('home.dailyTip')}</h2>
+            </div>
+            <p className="text-amber-900 dark:text-amber-200">{skinTip}</p>
+          </div>
+        </div>
       </div>
 
-      {/* Main Content */}
-      <div className="px-6 -mt-16 relative z-20">
-        {/* Quick Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="grid grid-cols-2 gap-4 mb-8"
-        >
-          {quickActions.map((action, index) => (
-            <Link key={index} to={createPageUrl(action.link)}>
-              <motion.div
-                whileTap={{ scale: 0.97 }}
-                className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-all duration-200"
-              >
-                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${action.gradient} flex items-center justify-center mb-3 mx-auto`}>
-                  <action.icon className="w-6 h-6 text-white" strokeWidth={2} />
-                </div>
-                <p className="text-[#2C2C2E] dark:text-white text-[13px] font-semibold text-center leading-tight">
-                  {action.title}
-                </p>
-              </motion.div>
-            </Link>
-          ))}
-        </motion.div>
-
-        {/* Recent Activity */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mb-8"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-[#2C2C2E] dark:text-white text-[22px] font-bold">Recent Activity</h2>
-            {recentScans.length > 0 && (
-              <Link to={createPageUrl('Progress')}>
-                <Button variant="ghost" size="sm" className="text-[#0A7E8C] text-[13px] font-medium">
-                  View All
-                  <ChevronRight className="w-4 h-4 ml-1" />
-                </Button>
+      <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+        <section>
+          <h2 className="text-2xl font-bold text-foreground dark:text-foreground mb-6">{t('home.quickActions')}</h2>
+          <div className="grid grid-cols-2 gap-4">
+            {quickActions.map((action, index) => (
+              <Link key={index} to={createPageUrl(action.link)}>
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className={`bg-gradient-to-br ${action.gradient} p-6 rounded-2xl text-white shadow-lg`}
+                >
+                  <action.icon className="w-8 h-8 mb-3" />
+                  <h3 className="font-semibold text-lg">{t(`home.${action.title.toLowerCase().replace(' ', '')}`)}</h3>
+                </motion.div>
               </Link>
-            )}
+            ))}
           </div>
+        </section>
 
+        <section>
+          <h2 className="text-2xl font-bold text-foreground dark:text-foreground mb-6">{t('home.recentActivity')}</h2>
           {recentScans.length === 0 ? (
-            <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-8 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] text-center transition-colors duration-200">
-              <div className="w-16 h-16 rounded-full bg-[#0A7E8C]/10 flex items-center justify-center mx-auto mb-4">
-                <Camera className="w-8 h-8 text-[#0A7E8C]" />
-              </div>
-              <h3 className="text-[#2C2C2E] dark:text-white text-[18px] font-semibold mb-2">No scans yet</h3>
-              <p className="text-[#B0B3B8] dark:text-gray-400 text-[15px] mb-6 leading-[1.5]">
-                Start your skin health journey with your first AI analysis
-              </p>
+            <div className="bg-card dark:bg-card border border-border dark:border-border rounded-2xl p-8 text-center">
+              <Camera className="w-16 h-16 text-muted dark:text-muted mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-foreground dark:text-foreground mb-2">{t('home.noScans')}</h3>
+              <p className="text-muted-foreground dark:text-muted-foreground mb-6">{t('home.getStarted')}</p>
               <Link to={createPageUrl('Analyze')}>
-                <Button className="bg-[#0A7E8C] hover:bg-[#096B78] text-white rounded-xl h-12 px-6">
-                  <Camera className="w-5 h-5 mr-2" />
-                  Take Your First Scan
+                <Button className="bg-gradient-to-r from-primary to-success text-white">
+                  {t('home.startFirstScan')}
                 </Button>
               </Link>
             </div>
           ) : (
             <div className="space-y-3">
-              {recentScans.map((scan, index) => (
+              {recentScans.slice(0, 5).map((scan) => (
                 <Link key={scan.id} to={createPageUrl('Progress')}>
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 + index * 0.05 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-all duration-200"
+                    whileHover={{ scale: 1.01 }}
+                    className="bg-card dark:bg-card border border-border dark:border-border rounded-xl p-4 flex items-center justify-between hover:shadow-md transition-shadow"
                   >
                     <div className="flex items-center gap-4">
-                      {scan.image_url && (
-                        <img 
-                          src={scan.image_url} 
-                          alt="Scan" 
-                          className="w-16 h-16 rounded-xl object-cover"
-                        />
-                      )}
-                      <div className="flex-1">
-                        <h3 className="text-[#0A7E8C] dark:text-[#1DA2B3] text-[15px] font-semibold mb-1">
-                          {scan.top_conditions?.[0]?.name || 'Analysis Complete'}
-                        </h3>
-                        {scan.top_conditions?.[0]?.confidence && (
-                          <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px] mb-1">
-                            {scan.top_conditions[0].confidence}% confidence
-                          </p>
-                        )}
-                        <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px]">
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 dark:bg-primary/20 flex items-center justify-center">
+                        <Activity className="w-6 h-6 text-primary dark:text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-foreground dark:text-foreground">
+                          {scan.top_conditions?.[0]?.name || 'Skin Analysis'}
+                        </h4>
+                        <p className="text-sm text-muted-foreground dark:text-muted-foreground">
                           {format(new Date(scan.created_date), 'MMM d, yyyy')}
                         </p>
                       </div>
-                      <ChevronRight className="w-5 h-5 text-[#B0B3B8] dark:text-gray-500" />
                     </div>
+                    <Button size="sm" variant="outline" className="text-xs">
+                      {t('home.viewDetails')}
+                    </Button>
                   </motion.div>
                 </Link>
               ))}
             </div>
           )}
-        </motion.div>
+        </section>
 
+        <section>
+          <h2 className="text-2xl font-bold text-foreground dark:text-foreground mb-6">{t('home.trustIndicators')}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Link to={createPageUrl('Transparency')}>
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                className="bg-card dark:bg-card border border-border dark:border-border rounded-xl p-5 flex items-start gap-4 hover:shadow-md transition-shadow"
+              >
+                <Shield className="w-6 h-6 text-primary dark:text-primary flex-shrink-0" />
+                <div>
+                  <h3 className="font-semibold text-foreground dark:text-foreground mb-1">{t('home.transparency')}</h3>
+                  <p className="text-sm text-muted-foreground dark:text-muted-foreground">{t('home.transparencyDesc')}</p>
+                </div>
+                <ChevronRight className="w-5 h-5 text-muted-foreground dark:text-muted-foreground ml-auto" />
+              </motion.div>
+            </Link>
 
-
-        {/* Trust Indicators */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="grid grid-cols-2 gap-4 mb-8"
-        >
-          <Link to={createPageUrl('Transparency')}>
-            <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] transition-colors duration-200">
-              <Brain className="w-10 h-10 text-[#0A7E8C] dark:text-[#1DA2B3] mb-3" strokeWidth={2} />
-              <h3 className="text-[#2C2C2E] dark:text-white text-[15px] font-semibold mb-1">AI Transparency</h3>
-              <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px] leading-[1.5]">
-                See how our model works
-              </p>
-            </div>
-          </Link>
-          <Link to={createPageUrl('Database')}>
-            <div className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.3)] transition-colors duration-200">
-              <BookOpen className="w-10 h-10 text-[#0A7E8C] dark:text-[#1DA2B3] mb-3" strokeWidth={2} />
-              <h3 className="text-[#2C2C2E] dark:text-white text-[15px] font-semibold mb-1">500+ Conditions</h3>
-              <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px] leading-[1.5]">
-                Browse our encyclopedia
-              </p>
-            </div>
-          </Link>
-        </motion.div>
-
-        {/* Brand Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="text-center pb-8"
-        >
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0A7E8C] to-[#1DA2B3] flex items-center justify-center">
-              <Shield className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-[#2C2C2E] dark:text-white text-[18px] font-bold">AgasthyaX</span>
+            <Link to={createPageUrl('Database')}>
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                className="bg-card dark:bg-card border border-border dark:border-border rounded-xl p-5 flex items-start gap-4 hover:shadow-md transition-shadow"
+              >
+                <BookOpen className="w-6 h-6 text-primary dark:text-primary flex-shrink-0" />
+                <div>
+                  <h3 className="font-semibold text-foreground dark:text-foreground mb-1">{t('home.encyclopedia')}</h3>
+                  <p className="text-sm text-muted-foreground dark:text-muted-foreground">{t('home.encyclopediaDesc')}</p>
+                </div>
+                <ChevronRight className="w-5 h-5 text-muted-foreground dark:text-muted-foreground ml-auto" />
+              </motion.div>
+            </Link>
           </div>
-          <p className="text-[#B0B3B8] dark:text-gray-400 text-[13px]">
-            AI-powered dermatology for everyone
-          </p>
-        </motion.div>
+        </section>
+
+        <div className="text-center py-8 border-t border-border dark:border-border">
+          <h3 className="text-2xl font-bold text-primary dark:text-primary mb-2">{t('home.footer')}</h3>
+          <p className="text-sm text-muted-foreground dark:text-muted-foreground">{t('home.footerTagline')}</p>
+        </div>
       </div>
     </div>
   );
