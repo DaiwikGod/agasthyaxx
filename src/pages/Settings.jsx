@@ -187,8 +187,10 @@ export default function Settings() {
     try {
       await base44.auth.updateMe(profileData);
       setIsEditingProfile(false);
-      // Force refetch user data
-      window.location.reload();
+      // Invalidate queries to refetch user data
+      queryClient.invalidateQueries(['current-user-settings']);
+      queryClient.invalidateQueries(['current-user']);
+      queryClient.invalidateQueries(['user-profile-home']);
     } catch (error) {
       console.error('Failed to update profile:', error);
     }
