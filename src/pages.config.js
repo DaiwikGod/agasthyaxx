@@ -60,6 +60,8 @@ import Settings from './pages/Settings';
 import Terms from './pages/Terms';
 import Transparency from './pages/Transparency';
 import ProfileHelp from './pages/ProfileHelp';
+import ClinicalStudies from './pages/ClinicalStudies';
+import DataSources from './pages/DataSources';
 import __Layout from './Layout.jsx';
 
 
@@ -77,6 +79,8 @@ export const PAGES = {
     "Terms": Terms,
     "Transparency": Transparency,
     "ProfileHelp": ProfileHelp,
+    "ClinicalStudies": ClinicalStudies,
+    "DataSources": DataSources,
 }
 
 export const pagesConfig = {

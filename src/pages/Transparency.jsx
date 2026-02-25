@@ -289,21 +289,27 @@ export default function Transparency() {
             transition={{ delay: 0.5 }}
             className="grid md:grid-cols-3 gap-4"
           >
-            <Button variant="outline" className="h-auto py-4 flex flex-col items-center gap-2">
-              <FileText className="w-5 h-5" />
-              <span>Full Privacy Policy</span>
-              <ExternalLink className="w-3 h-3 text-slate-400" />
-            </Button>
-            <Button variant="outline" className="h-auto py-4 flex flex-col items-center gap-2">
-              <BarChart3 className="w-5 h-5" />
-              <span>Clinical Studies</span>
-              <ExternalLink className="w-3 h-3 text-slate-400" />
-            </Button>
-            <Button variant="outline" className="h-auto py-4 flex flex-col items-center gap-2">
-              <Database className="w-5 h-5" />
-              <span>Data Sources</span>
-              <ExternalLink className="w-3 h-3 text-slate-400" />
-            </Button>
+            <Link to={createPageUrl('Privacy')}>
+              <Button variant="outline" className="w-full h-auto py-4 flex flex-col items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                <FileText className="w-5 h-5" />
+                <span>Full Privacy Policy</span>
+                <ExternalLink className="w-3 h-3 text-slate-400" />
+              </Button>
+            </Link>
+            <Link to={createPageUrl('ClinicalStudies')}>
+              <Button variant="outline" className="w-full h-auto py-4 flex flex-col items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                <BarChart3 className="w-5 h-5" />
+                <span>Clinical Studies</span>
+                <ExternalLink className="w-3 h-3 text-slate-400" />
+              </Button>
+            </Link>
+            <Link to={createPageUrl('DataSources')}>
+              <Button variant="outline" className="w-full h-auto py-4 flex flex-col items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                <Database className="w-5 h-5" />
+                <span>Data Sources</span>
+                <ExternalLink className="w-3 h-3 text-slate-400" />
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </div>
