@@ -69,8 +69,10 @@ export default function Settings() {
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [profileData, setProfileData] = useState({
     full_name: '',
-    email: ''
+    contact_email: ''
   });
+  const [updateError, setUpdateError] = useState(null);
+  const [updateSuccess, setUpdateSuccess] = useState(false);
   const [isAddingFamilyProfile, setIsAddingFamilyProfile] = useState(false);
   const [editingFamilyProfile, setEditingFamilyProfile] = useState(null);
   const [newFamilyProfile, setNewFamilyProfile] = useState({
@@ -125,10 +127,10 @@ export default function Settings() {
     if (user) {
       setProfileData({
         full_name: user.full_name || '',
-        email: user.email || ''
+        contact_email: userProfile?.contact_email || ''
       });
     }
-  }, [user]);
+  }, [user, userProfile]);
 
   useEffect(() => {
     // Apply theme
@@ -183,17 +185,10 @@ export default function Settings() {
     localStorage.setItem('offlineMode', enabled.toString());
   };
 
-  const handleSaveProfile = async () => {
-    try {
-      await base44.auth.updateMe(profileData);
-      setIsEditingProfile(false);
-      // Invalidate queries to refetch user data
-      queryClient.invalidateQueries(['current-user-settings']);
-      queryClient.invalidateQueries(['current-user']);
-      queryClient.invalidateQueries(['user-profile-home']);
-    } catch (error) {
-      console.error('Failed to update profile:', error);
-    }
+  const handleSaveProfile = () => {
+    setUpdateError(null);
+    setUpdateSuccess(false);
+    updateProfileMutation.mutate(profileData);
   };
 
   const handleContactUs = () => {
@@ -323,7 +318,33 @@ export default function Settings() {
           transition={{ delay: 0.35 }}
           className="bg-white dark:bg-[#2C2C2E] rounded-2xl p-6 mb-4 shadow-sm"
         >
-          <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white mb-4">Personal Information</h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-[18px] font-semibold text-[#2C2C2E] dark:text-white">Personal Information</h2>
+            <Link to={createPageUrl('ProfileHelp')}>
+              <Button variant="ghost" size="sm" className="text-[#0A7E8C] text-[13px]">
+                Need help?
+              </Button>
+            </Link>
+          </div>
+          
+          {/* Success/Error Messages */}
+          {updateSuccess && (
+            <div className="mb-4 p-3 rounded-xl bg-[#6DBB8A]/10 border border-[#6DBB8A]/20">
+              <p className="text-[14px] text-[#6DBB8A] font-medium">
+                ✓ Profile updated successfully!
+              </p>
+            </div>
+          )}
+          {updateError && (
+            <div className="mb-4 p-3 rounded-xl bg-[#E8735A]/10 border border-[#E8735A]/20">
+              <p className="text-[14px] text-[#E8735A] font-medium">
+                {updateError}
+              </p>
+              <Link to={createPageUrl('ProfileHelp')} className="text-[13px] text-[#0A7E8C] underline mt-1 inline-block">
+                View troubleshooting guide →
+              </Link>
+            </div>
+          )}
           
           {!isEditingProfile ? (
             <div className="space-y-3">
@@ -331,7 +352,7 @@ export default function Settings() {
                 <div className="flex items-center gap-3">
                   <UserIcon className="w-5 h-5 text-[#0A7E8C]" />
                   <div>
-                    <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Name</p>
+                    <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Display Name</p>
                     <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">
                       {user?.full_name || 'Not set'}
                     </p>
@@ -340,19 +361,39 @@ export default function Settings() {
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#0A7E8C]" />
+                  <Mail className="w-5 h-5 text-[#B0B3B8] opacity-50" />
                   <div>
-                    <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Email</p>
-                    <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">
+                    <div className="flex items-center gap-2">
+                      <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Login Email</p>
+                      <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#B0B3B8]/10 text-[#B0B3B8]">Read-only</span>
+                    </div>
+                    <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white opacity-60">
                       {user?.email || 'Not set'}
                     </p>
                   </div>
                 </div>
               </div>
+              {userProfile?.contact_email && (
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-[#0A7E8C]" />
+                    <div>
+                      <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400">Contact Email</p>
+                      <p className="text-[15px] font-medium text-[#2C2C2E] dark:text-white">
+                        {userProfile.contact_email}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
               <Button
                 variant="outline"
                 className="w-full"
-                onClick={() => setIsEditingProfile(true)}
+                onClick={() => {
+                  setIsEditingProfile(true);
+                  setUpdateError(null);
+                  setUpdateSuccess(false);
+                }}
               >
                 Edit Information
               </Button>
@@ -361,7 +402,7 @@ export default function Settings() {
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">
-                  Full Name
+                  Display Name
                 </label>
                 <input
                   type="text"
@@ -371,19 +412,61 @@ export default function Settings() {
                   placeholder="Your name"
                 />
               </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1">
+                  Login Email (Cannot be changed)
+                </label>
+                <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400 mb-2">
+                  This is tied to your account security
+                </p>
+                <input
+                  type="email"
+                  value={user?.email || ''}
+                  disabled
+                  className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-slate-50 dark:bg-[#1A1A1A] text-slate-500 dark:text-gray-500 cursor-not-allowed opacity-60"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-1">
+                  Contact Email (Optional)
+                </label>
+                <p className="text-[13px] text-[#B0B3B8] dark:text-gray-400 mb-2">
+                  For notifications and communications
+                </p>
+                <input
+                  type="email"
+                  value={profileData.contact_email}
+                  onChange={(e) => setProfileData({ ...profileData, contact_email: e.target.value })}
+                  className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-gray-700 bg-white dark:bg-[#1A1A1A] text-slate-900 dark:text-white"
+                  placeholder="contact@example.com"
+                />
+              </div>
               <div className="flex gap-2">
                 <Button
                   variant="outline"
                   className="flex-1"
-                  onClick={() => setIsEditingProfile(false)}
+                  onClick={() => {
+                    setIsEditingProfile(false);
+                    setUpdateError(null);
+                    setUpdateSuccess(false);
+                  }}
+                  disabled={updateProfileMutation.isPending}
                 >
                   Cancel
                 </Button>
                 <Button
                   className="flex-1 bg-[#0A7E8C] hover:bg-[#096B78]"
                   onClick={handleSaveProfile}
+                  disabled={updateProfileMutation.isPending}
                 >
-                  Save Changes
+                  {updateProfileMutation.isPending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Saving...
+                    </>
+                  ) : (
+                    'Save Changes'
+                  )}
                 </Button>
               </div>
             </div>
