@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from '@/components/i18n/translations';
+import { base44 } from '@/api/base44Client';
 import { 
   Home, 
   Camera, 
@@ -32,7 +33,23 @@ const applyTheme = (theme) => {
 
 export default function Layout({ children, currentPageName }) {
   const [currentTheme, setCurrentTheme] = useState(getInitialTheme());
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  
+  // Load user's language preference on mount
+  useEffect(() => {
+    const loadUserLanguage = async () => {
+      try {
+        const user = await base44.auth.me();
+        if (user?.language && user.language !== language) {
+          localStorage.setItem('app_language', user.language);
+          window.dispatchEvent(new Event('languageChange'));
+        }
+      } catch (error) {
+        // User not logged in, use localStorage default
+      }
+    };
+    loadUserLanguage();
+  }, []);
   
   const navItems = [
     { name: t('nav_home'), icon: Home, page: 'Home' },
