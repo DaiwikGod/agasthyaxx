@@ -65,7 +65,9 @@ const profileTypeConfig = {
 export default function Settings() {
   const queryClient = useQueryClient();
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'system');
-  const [language, setLanguage] = useState(localStorage.getItem('language') || 'en');
+  const [language, setLanguage] = useState(() => {
+    return localStorage.getItem('app_language') || userProfile?.language || 'en';
+  });
   const [offlineMode, setOfflineMode] = useState(localStorage.getItem('offlineMode') === 'true');
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [profileData, setProfileData] = useState({
@@ -218,10 +220,29 @@ export default function Settings() {
     window.dispatchEvent(new Event('storage'));
   };
 
-  const handleLanguageChange = (newLang) => {
+  const handleLanguageChange = async (newLang) => {
     setLanguage(newLang);
-    localStorage.setItem('language', newLang);
-    // In a real app, this would trigger i18n language change
+    localStorage.setItem('app_language', newLang);
+    
+    // Save to user profile
+    try {
+      if (userProfile) {
+        await base44.entities.UserProfile.update(userProfile.id, { language: newLang });
+      } else {
+        await base44.entities.UserProfile.create({ 
+          display_name: user?.full_name || '',
+          language: newLang 
+        });
+      }
+      
+      // Trigger language change event for other components
+      window.dispatchEvent(new Event('languageChange'));
+      
+      queryClient.invalidateQueries({ queryKey: ['user-profile-settings'] });
+      queryClient.invalidateQueries({ queryKey: ['user-profile-home'] });
+    } catch (error) {
+      console.error('Failed to save language preference:', error);
+    }
   };
 
   const handleOfflineModeChange = (enabled) => {
