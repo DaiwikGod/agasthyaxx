@@ -59,6 +59,7 @@ import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Terms from './pages/Terms';
 import Transparency from './pages/Transparency';
+import ProfileHelp from './pages/ProfileHelp';
 import __Layout from './Layout.jsx';
 
 
@@ -75,6 +76,7 @@ export const PAGES = {
     "Settings": Settings,
     "Terms": Terms,
     "Transparency": Transparency,
+    "ProfileHelp": ProfileHelp,
 }
 
 export const pagesConfig = {
