@@ -95,6 +95,49 @@ export default function Settings() {
     }
   });
 
+  const { data: userProfile } = useQuery({
+    queryKey: ['user-profile-settings'],
+    queryFn: async () => {
+      const profiles = await base44.entities.UserProfile.filter({ parent_user_id: null }, '-created_date', 1);
+      return profiles[0] || null;
+    }
+  });
+
+  const updateProfileMutation = useMutation({
+    mutationFn: async (data) => {
+      // Update User display name via auth
+      await base44.auth.updateMe({ full_name: data.full_name });
+      
+      // Update or create UserProfile for contact_email
+      if (userProfile) {
+        await base44.entities.UserProfile.update(userProfile.id, { 
+          display_name: data.full_name,
+          contact_email: data.contact_email 
+        });
+      } else {
+        await base44.entities.UserProfile.create({ 
+          display_name: data.full_name,
+          contact_email: data.contact_email 
+        });
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(['current-user-settings']);
+      queryClient.invalidateQueries(['current-user']);
+      queryClient.invalidateQueries(['user-profile-settings']);
+      queryClient.invalidateQueries(['user-profile-home']);
+      setIsEditingProfile(false);
+      setUpdateSuccess(true);
+      setUpdateError(null);
+      setTimeout(() => setUpdateSuccess(false), 3000);
+    },
+    onError: (error) => {
+      console.error('Failed to update profile:', error);
+      setUpdateError(error.message || 'Failed to update profile. Please check your internet connection and try again.');
+      setUpdateSuccess(false);
+    }
+  });
+
   const { data: familyProfiles = [] } = useQuery({
     queryKey: ['family-profiles-settings'],
     queryFn: () => base44.entities.UserProfile.list('-created_date')
