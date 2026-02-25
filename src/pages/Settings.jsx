@@ -66,7 +66,7 @@ export default function Settings() {
   const queryClient = useQueryClient();
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'system');
   const [language, setLanguage] = useState(() => {
-    return localStorage.getItem('app_language') || userProfile?.language || 'en';
+    return localStorage.getItem('app_language') || 'en';
   });
   const [offlineMode, setOfflineMode] = useState(localStorage.getItem('offlineMode') === 'true');
   const [isEditingProfile, setIsEditingProfile] = useState(false);
@@ -177,6 +177,14 @@ export default function Settings() {
       });
     }
   }, [user, userProfile]);
+
+  useEffect(() => {
+    // Sync language from userProfile when it loads
+    if (userProfile?.language && userProfile.language !== language) {
+      setLanguage(userProfile.language);
+      localStorage.setItem('app_language', userProfile.language);
+    }
+  }, [userProfile]);
 
   useEffect(() => {
     // Apply theme
