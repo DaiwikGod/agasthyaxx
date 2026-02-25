@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, Download, Shield, Brain, Users, TrendingDown, Heart, Sparkles, AlertTriangle, Globe, DollarSign } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Shield, Brain, Users, TrendingDown, Heart, Sparkles, AlertTriangle, Globe, DollarSign, ArrowLeft } from 'lucide-react';
 
 const slides = [
   {
@@ -218,8 +220,16 @@ export default function Presentation() {
   const slide = slides[currentSlide];
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] py-8 px-4">
+    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#1C1C1E] py-8 px-4">
       <div className="max-w-6xl mx-auto">
+        {/* Back Button */}
+        <Link to={createPageUrl('Home')}>
+          <Button variant="ghost" className="mb-4">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Home
+          </Button>
+        </Link>
+
         {/* Controls */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">

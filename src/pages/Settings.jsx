@@ -24,7 +24,8 @@ import {
   Plus,
   Edit,
   Trash2,
-  Loader2
+  Loader2,
+  ArrowLeft
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -248,6 +249,14 @@ export default function Settings() {
   return (
     <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#1A1A1A]">
       <div className="max-w-2xl mx-auto px-6 py-8">
+        {/* Back Button */}
+        <Link to={createPageUrl('Home')}>
+          <Button variant="ghost" className="mb-4">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Home
+          </Button>
+        </Link>
+
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}

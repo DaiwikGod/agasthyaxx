@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +14,7 @@ import {
   CheckCircle, 
   XCircle,
   ArrowRight,
+  ArrowLeft,
   Sparkles,
   MapPin,
   Shield
@@ -123,8 +126,16 @@ export default function Education() {
   const uvAdvice = getUvAdvice();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white dark:from-[#1C1C1E] dark:to-[#1A1A1A]">
       <div className="max-w-4xl mx-auto px-4 py-8">
+        {/* Back Button */}
+        <Link to={createPageUrl('Database')}>
+          <Button variant="ghost" className="mb-4">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back to Database
+          </Button>
+        </Link>
+
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
